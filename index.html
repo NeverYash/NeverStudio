@@ -1049,6 +1049,14 @@ body{padding-top:38px}
 .pk-price .now{display:flex;align-items:flex-start}
 .pk-price .was{font:500 15px/1 var(--sans);letter-spacing:0;color:var(--grey,#5a6657);opacity:.85;margin:0 0 .3em .1em;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
 @media (min-width:900px){.pk-price .was{font-size:22px;margin-bottom:.15em}}
+/* ---------- v36: highlighted Book a call at top ---------- */
+.btn.callhl{position:relative;overflow:hidden;isolation:isolate;background:#5f8350;color:#fff;border-color:#5f8350;box-shadow:0 0 0 0 rgba(127,160,112,.55),0 10px 24px -10px rgba(61,85,57,.8);animation:callGlow 2.6s ease-out infinite}
+.btn.callhl .cal{width:17px;height:17px;margin-right:2px}
+.btn.callhl::after{content:"";position:absolute;inset:-2px auto -2px -60%;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:callShine 3.4s ease-in-out infinite 1s}
+.btn.callhl:hover{background:#4b6a3f;border-color:#4b6a3f;color:#fff}
+@keyframes callGlow{0%{box-shadow:0 0 0 0 rgba(127,160,112,.6),0 10px 24px -10px rgba(61,85,57,.8)}70%{box-shadow:0 0 0 12px rgba(127,160,112,0),0 10px 24px -10px rgba(61,85,57,.8)}100%{box-shadow:0 0 0 0 rgba(127,160,112,0),0 10px 24px -10px rgba(61,85,57,.8)}}
+@keyframes callShine{0%{left:-60%}45%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.btn.callhl,.btn.callhl::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1102,7 +1110,7 @@ body{padding-top:38px}
           <figcaption><span>Watch this first</span><span>The Project Tara film</span></figcaption>
         </figure>
         <div class="cta">
-            <div class="btns"><a class="btn" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            <div class="btns"><a class="btn" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt callhl" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
             <a class="seats" href="#enroll"><b data-seats>29</b><strong>seats left</strong><em><i aria-hidden="true"></i>Starts 31 Dec 2026</em></a>
         </div>
       </div>

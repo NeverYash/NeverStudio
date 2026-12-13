@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Video Editing Course with Placement Support · Live, 3 Months · NeverStudio</title>
+<script>
+/* Early bird offer: ends 18 Dec 2026, 11:59 PM IST. After that the page shows full prices.
+   Preview the after-state with ?fullprice=1. Razorpay links must be updated to match. */
+window.TARA_FULL=Date.now()>new Date('2026-12-18T23:59:59+05:30').getTime()||/[?&]fullprice=1/.test(location.search);
+if(window.TARA_FULL)document.documentElement.classList.add('fullprice');
+document.addEventListener('DOMContentLoaded',function(){if(!window.TARA_FULL)return;
+  document.querySelectorAll('.pk-price[data-full-html]').forEach(function(p){p.innerHTML=p.getAttribute('data-full-html');p.setAttribute('aria-label',p.getAttribute('data-full-label'))});
+  document.querySelectorAll('[data-full]').forEach(function(e){e.textContent=e.getAttribute('data-full')});
+});
+</script>
+
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -1179,6 +1190,34 @@ footer .soc svg{width:18px;height:18px}
 .hires .cosv li{flex:none;white-space:nowrap}
 .hires .cosv img{width:28px;height:28px}
 @media (min-width:900px){.hires .cosv{max-width:min(560px,100%)}}
+/* ---------- v47: EMI under price, founding-price deadline ---------- */
+.pk-deal{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:6px;text-align:right}
+.pk-emi{font-size:14px;line-height:1.35;color:var(--b500)}.pk-emi b{color:var(--b900);font-weight:600}
+.pk-end{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--sans);letter-spacing:.04em;color:#8a3b2e;background:#fbe3dc;border-radius:99px;padding:6px 10px}
+.pk-end::before{content:"";width:6px;height:6px;border-radius:50%;background:#e0604a}
+.pk.prem .pk-emi{color:#a9b8a1}.pk.prem .pk-emi b{color:#f4f7f2}
+.pk.prem .pk-end{background:rgba(236,140,123,.3);color:#ffe1da}
+@media (min-width:900px){.pk-deal{align-items:flex-start;text-align:left;margin-top:12px}.pk-emi{font-size:15px}}
+.s2c{display:inline-flex;align-items:center;gap:5px;color:#f3b3a6;font-weight:600}.s2c b{color:#ffd2c8}
+.fullprice [data-founding]{display:none!important}
+/* ---------- v48: seats card + pricing bar redesign (no pill clipping) ---------- */
+#top a.seats.sv2{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;margin:0;padding:0;border-radius:22px;text-align:left;overflow:hidden;flex-wrap:nowrap}
+#top a.seats.sv2::after{border-radius:24px;inset:-2px}
+.sv2 .sv-top{display:flex;align-items:center;gap:12px;padding:14px 18px 12px}
+.sv2 .sv-top>b{font:400 46px/.8 var(--serif);letter-spacing:-.04em;color:#d9efbf;text-shadow:0 0 24px rgba(217,239,191,.35)}
+.sv2 .sv-lbl{display:flex;flex-direction:column;gap:4px;margin-right:auto}
+.sv2 .sv-lbl strong{font:italic 400 22px/1 var(--serif);color:var(--b50);margin:0;white-space:nowrap}
+.sv2 .sv-lbl small{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--b300);font-weight:600}
+#top .sv2 em{display:flex!important;align-items:flex-start;gap:7px;margin:0;padding:0 0 0 14px;border-left:1px solid rgba(207,217,201,.22);font-style:normal;font-size:12.5px;line-height:1.35;font-weight:500;color:var(--b200);white-space:nowrap}
+#top .sv2 em i{flex:none;width:7px;height:7px;margin-top:5px;border-radius:50%;background:#7fc463}
+.sv2 .hook{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:11px 18px 13px;border-top:1px dashed rgba(207,217,201,.22);background:rgba(217,239,191,.06);font:italic 400 16px/1.2 var(--serif);color:#d9efbf;opacity:1;flex-basis:auto;order:0}
+.sv2 .hook svg{flex:none;width:16px;height:16px;transition:transform .2s}
+#top a.seats.sv2:hover .hook svg{transform:translateX(3px)}
+@media (max-width:360px){.sv2 .sv-top{gap:9px;padding:12px 14px 10px}.sv2 .sv-top>b{font-size:40px}.sv2 .sv-lbl strong{font-size:19px}#top .sv2 em{padding-left:10px;font-size:11.5px}.sv2 .hook{padding:10px 14px 12px}}
+.seat2.sv2b{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;border-radius:20px}
+.sv2b .s2r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;padding-left:14px;border-left:1px solid rgba(207,217,201,.22);font-size:13px;line-height:1.2}
+.sv2b .s2a{flex:none}
+@media (max-width:420px){.seat2.sv2b{flex-direction:column;align-items:stretch;gap:10px;padding:14px 18px}.sv2b .s2r{align-items:flex-start;text-align:left;padding:10px 0 0;border-left:0;border-top:1px dashed rgba(207,217,201,.22)}}
 </style>
 </head>
 <body>
@@ -1233,7 +1272,7 @@ footer .soc svg{width:18px;height:18px}
         </figure>
         <div class="cta">
             <div class="btns"><a class="btn" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt callhl" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-            <a class="seats" href="#enroll"><b data-seats>29</b><strong>seats left</strong><em><i aria-hidden="true"></i>Starts 31 Dec 2026</em><span class="hook">Walk into 2027 as an editor.</span></a>
+            <a class="seats sv2" href="#enroll"><span class="sv-top"><b data-seats>29</b><span class="sv-lbl"><strong>seats left</strong><small>in Batch 02</small></span><em><i aria-hidden="true"></i>Starts<br>31 Dec 2026</em></span><span class="hook">Walk into 2027 as an editor.<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
             <div class="cos"><span>Our instructors have worked with</span><div class="cosv"><ul><li><img src="assets/logos/razorpay.svg" alt="Razorpay" width="190" height="40"></li><li class="pw"><img src="assets/logos/physicswallah.svg" alt="" width="40" height="40"><b>Physics Wallah</b></li><li class="ko"><img src="assets/logos/kotak.svg" alt="Kotak Mahindra Bank" width="148" height="40"></li><li class="ca"><img src="assets/logos/care-hospitals.svg" alt="CARE Hospitals" width="80" height="60"></li><li class="rw"><img src="assets/logos/runway.svg" alt="Runway" width="180" height="40"></li><li class="dk"><img src="assets/logos/nxtwave.svg" alt="NxtWave" width="100" height="40"></li><li class="dk"><img src="assets/logos/edit-lobby.png" alt="Edit Lobby" width="128" height="55"></li><li class="bt"><img src="assets/logos/big-tv.png" alt="Big TV" width="40" height="40"></li></ul><ul aria-hidden="true"><li><img src="assets/logos/razorpay.svg" alt="" width="190" height="40"></li><li class="pw"><img src="assets/logos/physicswallah.svg" alt="" width="40" height="40"><b>Physics Wallah</b></li><li class="ko"><img src="assets/logos/kotak.svg" alt="" width="148" height="40"></li><li class="ca"><img src="assets/logos/care-hospitals.svg" alt="" width="80" height="60"></li><li class="rw"><img src="assets/logos/runway.svg" alt="" width="180" height="40"></li><li class="dk"><img src="assets/logos/nxtwave.svg" alt="" width="100" height="40"></li><li class="dk"><img src="assets/logos/edit-lobby.png" alt="" width="128" height="55"></li><li class="bt"><img src="assets/logos/big-tv.png" alt="" width="40" height="40"></li></ul></div></div>
             <div class="hires"><span>Batch 01 editors now work at</span><div class="cosv hv"><ul><li><img src="assets/logos/studio-student-tribe.jpg" alt="" width="56" height="56" loading="lazy">Student Tribe</li><li><img src="assets/logos/studio-telugu-connects.jpg" alt="" width="56" height="56" loading="lazy">Telugu Connects</li><li><img src="assets/logos/studio-branding-jester.jpg" alt="" width="56" height="56" loading="lazy">The Branding Jester</li><li><img src="assets/logos/studio-scale-one-lab.jpg" alt="" width="56" height="56" loading="lazy">Scale One Lab</li></ul><ul aria-hidden="true"><li><img src="assets/logos/studio-student-tribe.jpg" alt="" width="56" height="56" loading="lazy">Student Tribe</li><li><img src="assets/logos/studio-telugu-connects.jpg" alt="" width="56" height="56" loading="lazy">Telugu Connects</li><li><img src="assets/logos/studio-branding-jester.jpg" alt="" width="56" height="56" loading="lazy">The Branding Jester</li><li><img src="assets/logos/studio-scale-one-lab.jpg" alt="" width="56" height="56" loading="lazy">Scale One Lab</li></ul></div></div>
         </div>
@@ -1347,17 +1386,15 @@ footer .soc svg{width:18px;height:18px}
     <section class="sheet tint" id="enroll" aria-labelledby="ph">
       <div class="meta"><div>Project Tara / Pricing &amp; enrollment</div><div>07</div></div>
       <div class="shead"><h2 id="ph">Two ways <em>in.</em></h2><p class="lede">Pick how much support you want. Master includes everything in Pro.</p></div>
-      <div class="seat2"><span class="s2a"><i aria-hidden="true"></i><b data-seats>29</b> seats left</span><span class="s2b">Batch starts in <b data-cd>—</b></span></div>
+      <div class="seat2 sv2b"><span class="s2a"><i aria-hidden="true"></i><b data-seats>29</b> seats left</span><span class="s2r"><span class="s2b">Batch starts in <b data-cd>—</b></span><span class="s2c" data-founding>Early bird offer ends <b>18 Dec</b></span></span></div>
       <div class="pks tiers">
         <article class="pk md open"><span class="pk-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0Z"/></svg>Most popular</span><i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
-          <button class="pk-head" type="button" aria-expanded="true" aria-controls="pkb1"><span class="pk-name">Pro<i aria-hidden="true">✦✦</i></span><span class="pk-price" aria-label="Was ₹14,999, now ₹7,999"><s class="was" aria-hidden="true">₹14,999</s><span class="now" aria-hidden="true"><small>₹</small>7,999</span></span><span class="pk-for">The live program: two classes a week with dedicated mentors.</span><span class="pk-more">What’s included</span></button>
-          <p class="emi">or <b>₹4,000/month</b> for 2 months · <a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20pay%20for%20Project%20Tara%20Pro%20in%202%20parts." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>
+          <button class="pk-head" type="button" aria-expanded="true" aria-controls="pkb1"><span class="pk-name">Pro<i aria-hidden="true">✦✦</i></span><span class="pk-price" aria-label="Was ₹14,999, now ₹7,999" data-full-label="₹14,999" data-full-html="&lt;span class=&quot;now&quot; aria-hidden=&quot;true&quot;&gt;&lt;small&gt;₹&lt;/small&gt;14,999&lt;/span&gt;"><s class="was" aria-hidden="true">₹14,999</s><span class="now" aria-hidden="true"><small>₹</small>7,999</span></span><span class="pk-deal"><span class="pk-emi">or <b data-full="₹7,500/month">₹4,000/month</b> for 2 months</span><span class="pk-end" data-founding>Early bird offer ends 18 Dec</span></span><span class="pk-for">The live program: two classes a week with dedicated mentors.</span><span class="pk-more">What’s included</span></button>
           <div class="pk-wrap"><div class="pk-body" id="pkb1"><ul><li>Design, Premiere Pro &amp; After Effects</li><li>Two live classes a week</li><li>Dedicated mentors</li><li>Content creation</li><li>AI tools that cut your editing time in half</li><li>Free Premiere Pro and After Effects subscriptions</li><li>Community</li><li>Assets worth ₹5,000</li></ul></div></div>
           <a class="btn" data-plan="pro" href="https://rzp.io/rzp/pro-projecttara" target="_blank" rel="noopener">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><p class="pnote">Full refund if we cancel the batch · <a href="#faq">Refund terms</a></p>
         </article>
         <article class="pk prem">
-          <button class="pk-head" type="button" aria-expanded="false" aria-controls="pkb2"><span class="pk-name">Master<i aria-hidden="true">✦✦✦</i></span><span class="pk-price" aria-label="Was ₹23,999, now ₹14,999"><s class="was" aria-hidden="true">₹23,999</s><span class="now" aria-hidden="true"><small>₹</small>14,999</span></span><span class="pk-for">The full program, plus one-to-one mentoring and help getting placed.</span><span class="pk-more">What’s included</span></button>
-          <p class="emi">or <b>₹7,500/month</b> for 2 months · <a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20pay%20for%20Project%20Tara%20Master%20in%202%20parts." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>
+          <button class="pk-head" type="button" aria-expanded="false" aria-controls="pkb2"><span class="pk-name">Master<i aria-hidden="true">✦✦✦</i></span><span class="pk-price" aria-label="Was ₹23,999, now ₹14,999" data-full-label="₹23,999" data-full-html="&lt;span class=&quot;now&quot; aria-hidden=&quot;true&quot;&gt;&lt;small&gt;₹&lt;/small&gt;23,999&lt;/span&gt;"><s class="was" aria-hidden="true">₹23,999</s><span class="now" aria-hidden="true"><small>₹</small>14,999</span></span><span class="pk-deal"><span class="pk-emi">or <b data-full="₹12,000/month">₹7,500/month</b> for 2 months</span><span class="pk-end" data-founding>Early bird offer ends 18 Dec</span></span><span class="pk-for">The full program, plus one-to-one mentoring and help getting placed.</span><span class="pk-more">What’s included</span></button>
           <div class="pk-wrap"><div class="pk-body" id="pkb2"><div class="pk-inc">Everything in Pro</div><ul><li>1:1 mentor support</li><li>Placement support<span class="sub">Portfolio review, mock client briefs, interview prep and intros to studios</span></li><li>Special sessions with creators</li><li>Assets worth ₹10,000</li></ul></div></div>
           <a class="btn" data-plan="master" href="https://rzp.io/rzp/master-projecttara" target="_blank" rel="noopener">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><p class="pnote">Full refund if we cancel the batch · <a href="#faq">Refund terms</a></p>
         </article>
@@ -1378,7 +1415,7 @@ footer .soc svg{width:18px;height:18px}
         <details><summary>What if I miss a class?</summary><p>Every live class is recorded, and you get lifetime access to the recordings. You also get 30+ hours of studio-quality recorded classes to learn at your own pace.</p></details>
         <details><summary>What laptop do I need?</summary><p>Any laptop with at least an Intel i5, AMD Ryzen 5 or Apple M1 processor and 8 GB RAM, plus a stable internet connection. Premiere Pro and After Effects subscriptions are included free.</p></details>
         <details><summary>Is placement guaranteed?</summary><p>No, and we won’t pretend it is. The Master plan includes placement support: portfolio review, mock client briefs, interview prep and intros to studios. Five editors from Batch 01 are already working at studios. But support is not a job guarantee: getting hired depends on your work.</p></details>
-        <details><summary>Is there an EMI option?</summary><p>Yes. You can pay in 2 monthly parts: ₹4,000/month for Pro or ₹7,500/month for Master. <a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20pay%20for%20Project%20Tara%20in%202%20parts." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> to set it up.</p></details>
+        <details><summary>Is there an EMI option?</summary><p>Yes. You can pay in 2 monthly parts: <span data-full="₹7,500/month">₹4,000/month</span> for Pro or <span data-full="₹12,000/month">₹7,500/month</span> for Master. <a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20pay%20for%20Project%20Tara%20in%202%20parts." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> to set it up.</p></details>
         <details><summary>Can I get a refund?</summary><p>Once your seat is confirmed, the fee is non-refundable. If NeverStudio cancels the batch, you get a full refund. Not sure yet? <a href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call</a> before you pay.</p></details>
         <details><summary>Do I get a certificate?</summary><p>Yes. You get a NeverStudio certificate when you complete the program.</p></details>
         <details><summary>How do I join?</summary><p>Pick a plan in the pricing section and tap its Join Now button. The same day, you get your WhatsApp batch group, onboarding call details and software setup guide. The next batch starts on 31 December 2026.</p></details>
@@ -1394,7 +1431,7 @@ footer .soc svg{width:18px;height:18px}
       <div class="fin">
         <h2 id="ah">Become the editor people <span>want<svg class="loop" data-fit viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M252 14C190-8 48-2 14 52c-26 48 60 86 152 84 88-2 140-38 128-80C282 14 190 0 112 12 82 17 58 27 40 40"/></svg></span> to work with.</h2>
         <p class="lede">Don’t just learn to edit videos. Three months, 30+ hours of studio-quality classes and two live classes a week.</p>
-        <div class="cta"><div class="btns"><a class="btn" id="finalbtn" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div><span class="when hot"><i aria-hidden="true"></i><span>Starts <b>31 Dec 2026</b>. Walk into 2027 as an editor.</span></span><span class="pnote fin">From ₹4,000/month in 2 parts · Full refund if we cancel the batch</span></div>
+        <div class="cta"><div class="btns"><a class="btn" id="finalbtn" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div><span class="when hot"><i aria-hidden="true"></i><span>Starts <b>31 Dec 2026</b>. Walk into 2027 as an editor.</span></span><span class="pnote fin">From <span data-full="₹7,500/month">₹4,000/month</span> in 2 parts · Full refund if we cancel the batch</span></div>
       </div>
     </section>
 
@@ -1466,7 +1503,7 @@ document.addEventListener('click',function(e){
   RM.addEventListener('change',()=>{if(RM.matches){stop();hangs.forEach(h=>h.el.style.transform='')}else start()});
 })();
 </script>
-<a class="btn stick" href="#enroll"><b>₹7,999</b><i aria-hidden="true">·</i>Join Batch 02 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn stick" href="#enroll"><b data-full="₹14,999">₹7,999</b><i aria-hidden="true">·</i>Join Batch 02 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <script>
 (()=>{
   document.documentElement.classList.add('js');
@@ -1548,7 +1585,7 @@ if(T.PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.cal
 window.track=(ev,p={},mev,std)=>{(window.TRACK.log=window.TRACK.log||[]).push([ev,p,mev||null]);
   if(window.gtag)gtag('event',ev,p);
   if(window.fbq&&mev)fbq(std?'track':'trackCustom',mev,p);};
-const PRICE={pro:7999,master:14999};
+const PRICE=window.TARA_FULL?{pro:14999,master:23999}:{pro:7999,master:14999};
 const where=el=>{if(el.classList.contains('stick'))return 'sticky_bar';if(el.classList.contains('urg'))return 'top_ticker';if(el.id==='finalbtn')return 'final_cta';const s=el.closest('section,header,footer,[id]');return s&&s.id?s.id:(s?s.tagName.toLowerCase():'page')};
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',loc=where(a);
   if(a.dataset.plan){const pl=a.dataset.plan,v=PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}

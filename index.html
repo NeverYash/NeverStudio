@@ -1044,6 +1044,11 @@ body{padding-top:38px}
 /* ---------- v34: YouTube VSL (loads on tap) ---------- */
 .screen.vid .vposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .screen.vid iframe{z-index:3}
+/* ---------- v35: discounted prices, old price struck through ---------- */
+.pk-price{flex-direction:column;align-items:flex-start}
+.pk-price .now{display:flex;align-items:flex-start}
+.pk-price .was{font:500 15px/1 var(--sans);letter-spacing:0;color:var(--grey,#5a6657);opacity:.85;margin:0 0 .3em .1em;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
+@media (min-width:900px){.pk-price .was{font-size:22px;margin-bottom:.15em}}
 </style>
 </head>
 <body>
@@ -1209,12 +1214,12 @@ body{padding-top:38px}
       <div class="seat2"><span class="s2a"><i aria-hidden="true"></i><b data-seats>29</b> seats left</span><span class="s2b">Batch starts in <b data-cd>—</b></span></div>
       <div class="pks tiers">
         <article class="pk md open"><span class="pk-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0Z"/></svg>Most popular</span><i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
-          <button class="pk-head" type="button" aria-expanded="true" aria-controls="pkb1"><span class="pk-name">Pro<i aria-hidden="true">✦✦</i></span><span class="pk-price"><small>₹</small>14,999</span><span class="pk-for">The live program: two classes a week with dedicated mentors.</span><span class="pk-more">What’s included</span></button>
+          <button class="pk-head" type="button" aria-expanded="true" aria-controls="pkb1"><span class="pk-name">Pro<i aria-hidden="true">✦✦</i></span><span class="pk-price" aria-label="Was ₹14,999, now ₹7,999"><s class="was" aria-hidden="true">₹14,999</s><span class="now" aria-hidden="true"><small>₹</small>7,999</span></span><span class="pk-for">The live program: two classes a week with dedicated mentors.</span><span class="pk-more">What’s included</span></button>
           <div class="pk-wrap"><div class="pk-body" id="pkb1"><ul><li>Design, Premiere Pro &amp; After Effects</li><li>Two live classes a week</li><li>Dedicated mentors</li><li>Content creation</li><li>AI editing with Claude</li><li>Free Premiere Pro and After Effects subscriptions</li><li>Community</li><li>Assets worth ₹5,000</li></ul></div></div>
           <a class="btn" data-plan="pro" href="https://rzp.io/rzp/pro-projecttara" target="_blank" rel="noopener">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="pk prem">
-          <button class="pk-head" type="button" aria-expanded="false" aria-controls="pkb2"><span class="pk-name">Master<i aria-hidden="true">✦✦✦</i></span><span class="pk-price"><small>₹</small>23,999</span><span class="pk-for">The full program, plus one-to-one mentoring and help getting placed.</span><span class="pk-more">What’s included</span></button>
+          <button class="pk-head" type="button" aria-expanded="false" aria-controls="pkb2"><span class="pk-name">Master<i aria-hidden="true">✦✦✦</i></span><span class="pk-price" aria-label="Was ₹23,999, now ₹14,999"><s class="was" aria-hidden="true">₹23,999</s><span class="now" aria-hidden="true"><small>₹</small>14,999</span></span><span class="pk-for">The full program, plus one-to-one mentoring and help getting placed.</span><span class="pk-more">What’s included</span></button>
           <div class="pk-wrap"><div class="pk-body" id="pkb2"><div class="pk-inc">Everything in Pro</div><ul><li>1:1 mentor support</li><li>Placement support</li><li>Special sessions with creators</li><li>Assets worth ₹10,000</li></ul></div></div>
           <a class="btn" data-plan="master" href="https://rzp.io/rzp/master-projecttara" target="_blank" rel="noopener">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
@@ -1235,7 +1240,7 @@ body{padding-top:38px}
         <details><summary>Has anyone been placed?</summary><p>Yes. Five editors from Batch 01 are placed: Mohan at Student Tribe, Siddhardha at Telugu Connects, Vishnu Vardhan and Sushma at The Branding Jester, and Vishwaprakash at Scale One Lab.</p></details>
         <details><summary>Who teaches it?</summary><p>Yash and Vasu, the co-founders of NeverStudio. Yash grew a finance YouTube channel from 0 to 32k+ subscribers and started Warangal’s first offline video editing school. Vasu has generated millions of views for businesses and worked on projects with Razorpay, Physics Wallah and Kotak.</p></details>
         <details><summary>When does the next batch start?</summary><p>The next batch starts on 31 December 2026.</p></details>
-        <details><summary>How much does it cost?</summary><p>There are two plans: Pro at ₹14,999 and Master at ₹23,999. Master includes everything in Pro, plus 1:1 mentoring and placement support.</p></details>
+        <details><summary>How much does it cost?</summary><p>There are two plans: Pro at <s>₹14,999</s> ₹7,999 and Master at <s>₹23,999</s> ₹14,999. Master includes everything in Pro, plus 1:1 mentoring and placement support.</p></details>
         <details><summary>How do I join?</summary><p>Pick a plan in the <a href="#enroll">pricing section</a> and tap its Join button. Have questions first? <a href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call</a>.</p></details>
       </div>
       <div class="ask"><div><b>Do you still have doubts?</b><span>Bring every question. Get straight answers on a call.</span></div><a class="btn" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
@@ -1402,7 +1407,7 @@ if(T.PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.cal
 window.track=(ev,p={},mev,std)=>{(window.TRACK.log=window.TRACK.log||[]).push([ev,p,mev||null]);
   if(window.gtag)gtag('event',ev,p);
   if(window.fbq&&mev)fbq(std?'track':'trackCustom',mev,p);};
-const PRICE={pro:14999,master:23999};
+const PRICE={pro:7999,master:14999};
 const where=el=>{if(el.classList.contains('stick'))return 'sticky_bar';if(el.classList.contains('urg'))return 'top_ticker';if(el.id==='finalbtn')return 'final_cta';const s=el.closest('section,header,footer,[id]');return s&&s.id?s.id:(s?s.tagName.toLowerCase():'page')};
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',loc=where(a);
   if(a.dataset.plan){const pl=a.dataset.plan,v=PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}

@@ -1392,11 +1392,46 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script>
+/* ---------- Tracking: paste your IDs here ---------- */
+window.TRACK={GA_ID:'',PIXEL_ID:''};
+(()=>{const T=window.TRACK;
+if(T.GA_ID){const g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id='+T.GA_ID;document.head.appendChild(g);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',T.GA_ID);}
+if(T.PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',T.PIXEL_ID);fbq('track','PageView');}
+/* track(gaEvent, params, metaEvent, metaIsStandard) */
+window.track=(ev,p={},mev,std)=>{(window.TRACK.log=window.TRACK.log||[]).push([ev,p,mev||null]);
+  if(window.gtag)gtag('event',ev,p);
+  if(window.fbq&&mev)fbq(std?'track':'trackCustom',mev,p);};
+const PRICE={pro:14999,master:23999};
+const where=el=>{if(el.classList.contains('stick'))return 'sticky_bar';if(el.classList.contains('urg'))return 'top_ticker';if(el.id==='finalbtn')return 'final_cta';const s=el.closest('section,header,footer,[id]');return s&&s.id?s.id:(s?s.tagName.toLowerCase():'page')};
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',loc=where(a);
+  if(a.dataset.plan){const pl=a.dataset.plan,v=PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}
+  else if(h==='#enroll')track('join_now_click',{location:loc},'JoinNowClick');
+  else if(h.includes('calendly.com'))track('book_call_click',{location:loc},'Schedule',true);
+  else if(h.includes('wa.me'))track('whatsapp_click',{location:loc},'Contact',true);
+  else if(h.startsWith('mailto:')||h.startsWith('tel:'))track('contact_click',{method:h.split(':')[0]},'Contact',true);
+},true);
+})();
+</script>
+<script>
+/* ---------- VSL: YouTube loads on tap, with watch tracking ---------- */
 (()=>{const pb=document.querySelector('.vplay'),box=document.querySelector('.screen.vid');if(!pb||!box)return;
+const VID='P1qwAAKcO0E';let api=false;
+const loadApi=()=>{if(api)return;api=true;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)};
+addEventListener('load',()=>setTimeout(loadApi,1500));
+const watch=f=>{const go=()=>{let started=false,done={},timer;
+  new YT.Player(f,{events:{onStateChange:e=>{
+    if(e.data===1){if(!started){started=true;track('video_start',{video_title:'Project Tara VSL'},'VSLPlay')}
+      clearInterval(timer);timer=setInterval(()=>{const p=e.target,d=p.getDuration();if(!d)return;const pc=p.getCurrentTime()/d*100;
+        for(const m of [25,50,75])if(pc>=m&&!done[m]){done[m]=1;track('video_progress',{video_title:'Project Tara VSL',video_percent:m},'VSLWatched'+m)}},1000);}
+    else clearInterval(timer);
+    if(e.data===0&&!done[100]){done[100]=1;track('video_complete',{video_title:'Project Tara VSL'},'VSLComplete')}}}})};
+  if(window.YT&&YT.Player)go();else{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();go()};loadApi();}};
 pb.addEventListener('click',()=>{const f=document.createElement('iframe');
-f.src='https://www.youtube-nocookie.com/embed/P1qwAAKcO0E?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+f.src='https://www.youtube-nocookie.com/embed/'+VID+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
 f.title='Project Tara film';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-box.appendChild(f);pb.hidden=true;const img=box.querySelector('.vposter');if(img)img.style.visibility='hidden';});})();
+box.appendChild(f);pb.hidden=true;const img=box.querySelector('.vposter');if(img)img.style.visibility='hidden';
+track('video_play_tap',{video_title:'Project Tara VSL'});watch(f);});})();
 </script>
 <a class="wa" href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Project%20Tara." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg></a>
 </body>

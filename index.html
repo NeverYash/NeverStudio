@@ -1229,6 +1229,12 @@ footer .soc svg{width:18px;height:18px}
 }
 /* v49b: studios strip runs the opposite way, at its own speed, so the two strips never move together */
 #top .proof .hires .cosv ul{animation-direction:reverse;animation-duration:26s}
+/* ---------- v50: phones: video right after the intro, then buttons, seats, logo strips ---------- */
+@media (max-width:899px){
+  #top .top .vsl{order:1}
+  #top .top .cta{order:2}
+  #top .top>.proof{order:3}
+}
 </style>
 </head>
 <body>

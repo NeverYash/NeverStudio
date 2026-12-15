@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project Tara · Website stats</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#141a13;--mute:#5a6657;--line:#dfe5da;--bg:#f4f7f2;--card:#fff;--bar:#3d5539;--soft:#e9eee5}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 'Inter Tight',system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font:400 34px/1.1 'Instrument Serif',Georgia,serif;margin:0}
+h2{font-size:15px;font-weight:600;margin:0 0 2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.range{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.range button{border:0;background:none;padding:8px 13px;border-radius:9px;color:var(--mute);font-weight:500;min-height:40px}
+.range button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600}
+.note{color:var(--mute);font-size:13.5px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.lead{font:400 clamp(26px,4.4vw,40px)/1.15 'Instrument Serif',Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.funnel{display:grid;gap:14px;margin-top:20px}
+.row{display:grid;gap:5px}.row>div:first-child{display:flex;justify-content:space-between;gap:12px}
+.row b,td,.num{font-variant-numeric:tabular-nums}.row b{font-weight:600;white-space:nowrap}
+.trk{height:10px;background:var(--soft);border-radius:4px;overflow:hidden}.trk i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.list{display:grid;gap:11px;margin-top:14px}.list .trk{height:6px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:right;padding:6px 0 6px 10px;border-bottom:1px solid var(--line);font-size:13px}
+td{text-align:right;padding:8px 0 8px 10px;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
+.chart{position:relative;margin-top:16px}.cols{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line)}
+.cols button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center}
+.cols i{display:block;width:100%;max-width:24px;background:var(--bar);border-radius:4px 4px 0 0}.cols button:hover i,.cols button:focus i{background:#6f8e66}
+.ax{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;margin-top:6px}
+.tip{min-height:22px;color:var(--mute);font-size:13.5px;margin-top:8px}
+.feed{list-style:none;margin:12px 0 0;padding:0}.feed li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--soft)}.feed span:last-child{color:var(--mute);font-size:13.5px;text-align:right;flex:none}
+.login{max-width:360px;margin:14vh auto 0}.login form{display:grid;gap:12px;margin-top:18px}
+.login input{width:100%;padding:12px 14px;border:1px solid #a9b8a1;border-radius:11px;background:#fff;font-size:16px}
+.go{border:0;background:var(--ink);color:#fff;border-radius:11px;padding:12px 16px;font-weight:600}
+.err{color:#a32d1d;margin:0;min-height:22px;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-top:20px}
+.foot label{display:flex;gap:8px;align-items:center}.link{border:0;background:none;text-decoration:underline;padding:8px 0;color:var(--mute)}
+.wide{grid-column:1/-1}.scroll{overflow-x:auto}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:20px 14px 48px}.card{padding:17px}.range{width:100%}.range button{flex:1;padding:8px 4px}}
+</style>
+</head>
+<body>
+<main class="login" id="login" hidden>
+  <h1>Website stats</h1>
+  <form><input type="password" name="p" autocomplete="current-password" aria-label="Password" placeholder="Password" required><button class="go">Open</button><p class="err" role="alert"></p></form>
+</main>
+<main id="app" hidden>
+  <div class="top"><div><h1>Project Tara stats</h1><p class="note" id="when"></p></div>
+    <div class="range" role="group" aria-label="Date range"><button data-n="1">Today</button><button data-n="7">7 days</button><button data-n="30">30 days</button><button data-n="90">90 days</button></div></div>
+  <section class="card"><p class="lead" id="lead"></p><p class="note" id="sub"></p><div class="funnel" id="funnel"></div></section>
+  <div class="grid">
+    <section class="card" id="cv"><h2>Visits per day</h2><p class="note">One person coming back later counts again</p></section>
+    <section class="card" id="cp"><h2>Payment button clicks per day</h2><p class="note">Pro and Master together</p></section>
+    <section class="card"><h2>Payment clicks by plan</h2><p class="note">Clicks, so one person can count twice</p><div class="list" id="plans"></div></section>
+    <section class="card"><h2>Other things people did</h2><p class="note">Number of people</p><div class="list" id="acts"></div></section>
+    <section class="card wide"><h2>Where visits come from</h2><p class="note">Add ?utm_source=name to a link to see it as its own row</p><div class="scroll"><table><thead><tr><th>Source</th><th>Visits</th><th>Saw prices</th><th>Clicked pay</th></tr></thead><tbody id="src"></tbody></table></div></section>
+    <section class="card"><h2>How far down people get</h2><p class="note">Visits that stopped at each section for a second or more</p><div class="list" id="depth"></div></section>
+    <section class="card"><h2>Video</h2><p class="note">Plays, and how much was watched</p><div class="list" id="video"></div></section>
+    <section class="card"><h2>Questions people open</h2><p class="note">These are the doubts they have before paying</p><div class="list" id="faq"></div></section>
+    <section class="card"><h2>Phone or computer</h2><div class="scroll"><table><thead><tr><th>Device</th><th>Visits</th><th>Saw prices</th><th>Clicked pay</th></tr></thead><tbody id="dev"></tbody></table></div></section>
+    <section class="card wide"><h2>Latest actions</h2><ul class="feed" id="feed"></ul></section>
+  </div>
+  <div class="foot"><label><input type="checkbox" id="me"> Don't count my visits from this browser</label><span><button class="link" id="re">Refresh</button> &nbsp; <button class="link" id="out">Log out</button></span></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),K='tara_stats_key';let n=7,busy=0;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pl=(k,one,many)=>k.toLocaleString('en-IN')+' '+(k===1?one:many),fmt=k=>(k||0).toLocaleString('en-IN');
+const dayName=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
+const SRC={direct:'Direct or unknown',instagram:'Instagram',youtube:'YouTube',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',linkedin:'LinkedIn',x:'X'};
+const SEC={for:"Who it's for",curriculum:'Curriculum',results:'Student results',mentors:'Instructors',experience:'Experience',enroll:'Prices',faq:'FAQ',apply:'Final call to join'};
+const ACT={join_now_click:'Tapped Join Now',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus'};
+const plan=s=>s==='pro'?'Pro':s==='master'?'Master':s;
+function bars(box,rows,max,empty){box.replaceChildren();if(!rows.some(r=>r[1])){box.append(el('p','note',empty||'Nothing yet'));return}
+  max=max||Math.max(...rows.map(r=>r[1]));
+  for(const [name,v,extra] of rows){const r=el('div','row'),h=el('div');h.append(el('span','',name),el('b','',fmt(v)+(extra||'')));const t=el('div','trk'),i=el('i');i.style.width=Math.min(100,v/max*100)+'%';t.append(i);r.append(h,t);box.append(r)}}
+function cols(card,data,key,one,many){card.querySelector('.chart')?.remove();const c=el('div','chart'),w=el('div','cols'),tip=el('div','tip'),max=Math.max(1,...data.map(d=>d[key]));
+  const sum=data.reduce((a,d)=>a+d[key],0),rest=()=>tip.textContent=pl(sum,one,many)+' in total. Highest day: '+fmt(Math.max(...data.map(d=>d[key])));
+  for(const d of data){const b=el('button'),i=el('i'),s=dayName(d.day)+': '+pl(d[key],one,many);i.style.height=d[key]?Math.max(3,d[key]/max*100)+'%':'0';b.setAttribute('aria-label',s);b.onmouseenter=b.onfocus=()=>tip.textContent=s;b.onmouseleave=b.onblur=rest;b.append(i);w.append(b)}
+  rest();const ax=el('div','ax');ax.append(el('span','',dayName(data[0].day)));if(data.length>1)ax.append(el('span','',dayName(data.at(-1).day)));c.append(w,ax,tip);card.append(c)}
+function split(T,pre){const m={};for(const k in T){const p=k.split('|');if(p[0]===pre)(m[p[1]]=m[p[1]]||{})[p[2]]=T[k]}return Object.entries(m).sort((a,b)=>(b[1].page_view||0)-(a[1].page_view||0))}
+function table(body,rows,names){body.replaceChildren();if(!rows.length){const r=el('tr'),d=el('td','note','Nothing yet');d.colSpan=4;r.append(d);body.append(r)}
+  for(const [k,v] of rows.slice(0,15)){const r=el('tr');r.append(el('td','',names[k]||k),el('td','',fmt(v.page_view)),el('td','',fmt(v.pricing_view)),el('td','',fmt(v.begin_checkout)));body.append(r)}}
+function labels(T,ev){const p='l|'+ev+'|';return Object.keys(T).filter(k=>k.startsWith(p)).map(k=>[k.slice(p.length),T[k]]).sort((a,b)=>b[1]-a[1])}
+function draw(D){const T=D.total,P=D.people,v=P.page_view,s=P.pricing_view,c=P.begin_checkout,pc=x=>v?' · '+Math.round(x/v*100)+'%':'';
+  $('lead').textContent=v?`${fmt(c)} of ${pl(v,'visitor','visitors')} clicked a payment button`:'No visitors recorded yet';
+  $('sub').textContent='A click opens the Razorpay page. Check Razorpay for who finished paying.';
+  bars($('funnel'),[['Visited the page',v],['Saw the prices',s,pc(s)],['Clicked a payment button',c,pc(c)]],v||1);
+  cols($('cv'),D.daily,'visits','visit','visits');cols($('cp'),D.daily,'pay','click','clicks');
+  bars($('plans'),[['Pro',T['l|begin_checkout|pro']||0],['Master',T['l|begin_checkout|master']||0]],0,'No payment clicks yet');
+  bars($('acts'),['video_play_tap','join_now_click','syllabus_open','whatsapp_click','book_call_click'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
+  table($('src'),split(T,'s'),SRC);table($('dev'),split(T,'d'),{phone:'Phone',tablet:'Tablet',computer:'Computer'});
+  bars($('depth'),Object.keys(SEC).map(k=>[SEC[k],T['l|section_view|'+k]||0]));
+  bars($('video'),[['Played',T['e|video_play_tap']||0],...[25,50,75].map(p=>['Watched '+p+'%',T['l|video_progress|'+p]||0]),['Watched to the end',T['e|video_complete']||0]]);
+  bars($('faq'),labels(T,'faq_open').slice(0,9));
+  $('feed').replaceChildren();if(!D.feed.length)$('feed').append(el('li','note','Nothing yet'));
+  for(const [t,e,l,sr,dv] of D.feed){const li=el('li');li.append(el('span','',(ACT[e]||e)+(e==='begin_checkout'?' for '+plan(l):'')),el('span','',[SRC[sr]||sr,dv,new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})].join(' · ')));$('feed').append(li)}
+  $('when').textContent=(D.env==='production'?'Live site':'Test data ('+D.env+')')+' · updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+}
+const gate=m=>{$('app').hidden=true;$('login').hidden=false;document.querySelector('.err').textContent=m||'';};
+async function load(fresh){const id=++busy,key=localStorage.getItem(K);if(!key)return gate();
+  document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));
+  let r,D;try{r=await fetch('/api/stats?days='+n,{headers:{Authorization:'Bearer '+encodeURIComponent(key)}});D=await r.json()}catch(e){r=null}
+  if(id!==busy)return;
+  if(!r||!r.ok){const m={401:'That password is not right.',429:'Too many wrong tries. Wait 15 minutes.',503:'Stats are not set up yet: the database or password is missing in Vercel.'}[r&&r.status]||'Could not load the stats. Try again.';
+    if(r&&r.status===401)localStorage.removeItem(K);if($('app').hidden||(r&&r.status===401))gate(m);else $('when').textContent=m;return}
+  if(fresh)localStorage.setItem('tara_me','1');
+  $('me').checked=localStorage.getItem('tara_me')==='1';$('login').hidden=true;$('app').hidden=false;draw(D)}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();localStorage.setItem(K,e.target.p.value);e.target.reset();load(true)};
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;load()});
+$('re').onclick=()=>load();$('out').onclick=()=>{localStorage.removeItem(K);gate()};
+$('me').onchange=e=>localStorage.setItem('tara_me',e.target.checked?'1':'0');
+load();setInterval(()=>{if(!document.hidden&&!$('app').hidden)load()},60000);
+</script>
+</body>
+</html>

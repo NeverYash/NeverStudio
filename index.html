@@ -1594,6 +1594,38 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script>
+/* ---------- Our own stats (see /stats). Anonymous random ID, no names or IPs kept ---------- */
+(()=>{
+  const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+  const ss=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+  const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+  let vid=ls('tara_vid');if(!vid){vid=rnd();ls('tara_vid',vid)}
+  let src=ss('tara_src');
+  if(!src){
+    const q=new URLSearchParams(location.search);let h='';try{h=new URL(document.referrer).hostname.replace(/^www\./,'')}catch(e){}
+    if(h===location.hostname.replace(/^www\./,''))h='';
+    const m=[[/instagram/,'instagram'],[/youtu/,'youtube'],[/whatsapp|wa\.me/,'whatsapp'],[/facebook|fb\.com/,'facebook'],[/google/,'google'],[/linkedin|lnkd/,'linkedin'],[/t\.co$|twitter|x\.com$/,'x']].find(r=>r[0].test(h));
+    src=q.get('utm_source')||(m?m[1]:h)||'direct';ss('tara_src',src);
+  }
+  const w=screen.width,dev=w<768?'phone':(w<1100&&navigator.maxTouchPoints>1?'tablet':'computer'),seen={};
+  window.taraSend=(e,l)=>{
+    if(ls('tara_me')==='1')return;
+    const k='tara_1_'+e,f=!(ss(k)||seen[k]);seen[k]=1;ss(k,'1');
+    const body=JSON.stringify({e,l:l==null?'':String(l),v:vid,s:src,d:dev,f:f?1:0});
+    try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/t',body)))fetch('/api/t',{method:'POST',body,keepalive:true}).catch(()=>{})}catch(_){}
+  };
+  taraSend('page_view');
+  /* a section counts as seen after one second on screen, so jumping past it does not count */
+  const t=new Map(),io=new IntersectionObserver(es=>es.forEach(x=>{
+    clearTimeout(t.get(x.target));
+    if(x.isIntersecting)t.set(x.target,setTimeout(()=>{io.unobserve(x.target);taraSend('section_view',x.target.id);if(x.target.id==='enroll')taraSend('pricing_view')},1000));
+  }),{rootMargin:'-40% 0px -40% 0px'});
+  document.querySelectorAll('section.sheet[id]').forEach(s=>io.observe(s));
+  document.querySelectorAll('details.syl>summary').forEach(m=>m.addEventListener('click',()=>m.parentNode.open||taraSend('syllabus_open')));
+  document.querySelectorAll('#faq details>summary').forEach(m=>m.addEventListener('click',()=>m.parentNode.open||taraSend('faq_open',m.textContent.trim())));
+})();
+</script>
+<script>
 /* ---------- Tracking: paste your IDs here ---------- */
 window.TRACK={GA_ID:'',PIXEL_ID:''};
 (()=>{const T=window.TRACK;
@@ -1602,6 +1634,7 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
 if(T.PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',T.PIXEL_ID);fbq('track','PageView');}
 /* track(gaEvent, params, metaEvent, metaIsStandard) */
 window.track=(ev,p={},mev,std)=>{(window.TRACK.log=window.TRACK.log||[]).push([ev,p,mev||null]);
+  if(window.taraSend)taraSend(ev,p.plan||p.location||p.video_percent||p.student||p.method);
   if(window.gtag)gtag('event',ev,p);
   if(window.fbq&&mev)fbq(std?'track':'trackCustom',mev,p);};
 const PRICE=window.TARA_FULL?{pro:14999,master:23999}:{pro:7999,master:14999};

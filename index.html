@@ -1244,6 +1244,18 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 .pk.prem .pemi{color:var(--b50)}.pk.prem .pemi a{color:#d9efbf}
 .pk .pnote{margin:0 20px 20px}
 @media (min-width:900px){.pk .pemi{margin:-18px 30px 6px}}
+/* ---------- v53: free resources (raw footage) ---------- */
+.rawst{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);max-width:980px;margin-top:clamp(22px,3vw,36px)}
+.rawst img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:clamp(10px,1.4vw,18px)}
+.rawgo{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+.rawgo span{font-size:14.5px;line-height:1.4;color:var(--b500);max-width:38ch}
+@media (max-width:640px){.rawst{grid-template-columns:repeat(3,minmax(0,1fr))}.rawst img:nth-child(n+4){display:none}.rawgo .btn{width:100%;justify-content:center;min-height:54px}}
+.resh{position:relative;z-index:2}.resh h3{font:400 clamp(28px,3vw,36px)/1.1 var(--serif)}.resh p{margin-top:6px;font-size:16px;line-height:1.45;color:var(--soft);max-width:44ch}
+#resources{overflow:clip}#resources>.resh{margin-top:clamp(26px,3.4vw,44px)}#resources .rawst{margin-top:18px}
+.sfxc{position:relative;z-index:2;max-width:980px;margin-top:clamp(30px,4vw,52px);padding:clamp(22px,3vw,34px);border-radius:24px;background:var(--b900);color:var(--b50);--soft:#b9c4b3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px 32px}
+.sfxc .wavf{grid-column:1/-1;grid-row:2;display:block;width:100%;height:auto;fill:#8fae7c}
+.sfxc .btn{background:var(--b200);color:var(--b900)}
+@media (max-width:640px){.sfxc{grid-template-columns:minmax(0,1fr)}.sfxc .btn{width:100%;justify-content:center;min-height:54px}}
 </style>
 </head>
 <body>
@@ -1463,6 +1475,16 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
       </div>
     </section>
 
+    <!-- ============ 10 : FREE RESOURCES ============ -->
+    <section class="sheet tint" id="resources" aria-labelledby="rsh2">
+      <div class="meta"><div>Project Tara / Free resources</div><div>10</div></div>
+      <div class="shead"><h2 id="rsh2">Free files to <em>practise with.</em></h2><p class="lede">Raw footage and sound effects, free to download. Use them to build your first edits.</p></div>
+      <div class="resh"><h3>Raw footage</h3><p>10 talking-head clips to cut, caption and grade.</p></div>
+      <a class="rawst" href="https://drive.google.com/drive/folders/1oO1X86CvGyGKtfY5-lOOOeGrui-Y3Xez?usp=sharing" target="_blank" rel="noopener noreferrer" data-res="raw_footage" tabindex="-1" aria-hidden="true"><img src="/assets/raw-1.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-2.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-3.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-4.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-5.jpg" alt="" width="360" height="640" loading="lazy"></a>
+      <div class="rawgo"><a class="btn" href="https://drive.google.com/drive/folders/1oO1X86CvGyGKtfY5-lOOOeGrui-Y3Xez?usp=sharing" target="_blank" rel="noopener noreferrer" data-res="raw_footage">Get the raw files <svg aria-hidden="true"><use href="#arrow"/></svg></a><span>Opens Google Drive. Most clips are over 100 MB, so use a laptop on Wi-Fi.</span></div>
+      <div class="sfxc"><div class="resh"><h3>A free sound effects pack</h3><p>Whooshes, clicks, risers, glitches, camera shutters, typing and ambience.</p></div><svg class="wavf" viewBox="0 0 634 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="0" y="37.7" width="4" height="4.6" rx="2"/><rect x="10" y="21.8" width="4" height="36.5" rx="2"/><rect x="20" y="15.6" width="4" height="48.9" rx="2"/><rect x="30" y="11.4" width="4" height="57.1" rx="2"/><rect x="40" y="10.8" width="4" height="58.5" rx="2"/><rect x="50" y="27.2" width="4" height="25.6" rx="2"/><rect x="60" y="26.4" width="4" height="27.1" rx="2"/><rect x="70" y="14.4" width="4" height="51.3" rx="2"/><rect x="80" y="6.9" width="4" height="66.2" rx="2"/><rect x="90" y="2.7" width="4" height="74.6" rx="2"/><rect x="100" y="17.0" width="4" height="46.0" rx="2"/><rect x="110" y="24.8" width="4" height="30.4" rx="2"/><rect x="120" y="24.4" width="4" height="31.2" rx="2"/><rect x="130" y="16.9" width="4" height="46.3" rx="2"/><rect x="140" y="9.6" width="4" height="60.9" rx="2"/><rect x="150" y="19.2" width="4" height="41.5" rx="2"/><rect x="160" y="22.4" width="4" height="35.2" rx="2"/><rect x="170" y="30.9" width="4" height="18.1" rx="2"/><rect x="180" y="31.2" width="4" height="17.6" rx="2"/><rect x="190" y="25.9" width="4" height="28.1" rx="2"/><rect x="200" y="34.3" width="4" height="11.4" rx="2"/><rect x="210" y="29.4" width="4" height="21.1" rx="2"/><rect x="220" y="28.7" width="4" height="22.6" rx="2"/><rect x="230" y="34.8" width="4" height="10.4" rx="2"/><rect x="240" y="22.4" width="4" height="35.3" rx="2"/><rect x="250" y="19.9" width="4" height="40.3" rx="2"/><rect x="260" y="13.0" width="4" height="54.0" rx="2"/><rect x="270" y="14.8" width="4" height="50.5" rx="2"/><rect x="280" y="28.9" width="4" height="22.2" rx="2"/><rect x="290" y="24.0" width="4" height="32.0" rx="2"/><rect x="300" y="15.1" width="4" height="49.8" rx="2"/><rect x="310" y="5.0" width="4" height="70.0" rx="2"/><rect x="320" y="3.9" width="4" height="72.2" rx="2"/><rect x="330" y="18.4" width="4" height="43.1" rx="2"/><rect x="340" y="26.1" width="4" height="27.8" rx="2"/><rect x="350" y="23.4" width="4" height="33.2" rx="2"/><rect x="360" y="12.1" width="4" height="55.9" rx="2"/><rect x="370" y="7.2" width="4" height="65.6" rx="2"/><rect x="380" y="18.4" width="4" height="43.2" rx="2"/><rect x="390" y="20.8" width="4" height="38.4" rx="2"/><rect x="400" y="33.3" width="4" height="13.4" rx="2"/><rect x="410" y="26.6" width="4" height="26.9" rx="2"/><rect x="420" y="22.4" width="4" height="35.2" rx="2"/><rect x="430" y="32.1" width="4" height="15.7" rx="2"/><rect x="440" y="29.1" width="4" height="21.7" rx="2"/><rect x="450" y="32.2" width="4" height="15.5" rx="2"/><rect x="460" y="32.8" width="4" height="14.5" rx="2"/><rect x="470" y="24.3" width="4" height="31.4" rx="2"/><rect x="480" y="25.0" width="4" height="30.0" rx="2"/><rect x="490" y="15.5" width="4" height="49.0" rx="2"/><rect x="500" y="19.4" width="4" height="41.1" rx="2"/><rect x="510" y="29.4" width="4" height="21.2" rx="2"/><rect x="520" y="22.6" width="4" height="34.7" rx="2"/><rect x="530" y="16.9" width="4" height="46.3" rx="2"/><rect x="540" y="4.4" width="4" height="71.2" rx="2"/><rect x="550" y="6.5" width="4" height="67.1" rx="2"/><rect x="560" y="18.2" width="4" height="43.5" rx="2"/><rect x="570" y="28.2" width="4" height="23.5" rx="2"/><rect x="580" y="22.9" width="4" height="34.3" rx="2"/><rect x="590" y="8.1" width="4" height="63.9" rx="2"/><rect x="600" y="6.0" width="4" height="67.9" rx="2"/><rect x="610" y="15.0" width="4" height="50.0" rx="2"/><rect x="620" y="20.6" width="4" height="38.9" rx="2"/><rect x="630" y="33.5" width="4" height="12.9" rx="2"/></svg><a class="btn" href="https://drive.google.com/drive/folders/1axE_WSr3bt4LS0Hw_q78dCbN_2dfy6Ev?usp=drive_link" target="_blank" rel="noopener noreferrer" data-res="sfx">Get the sound effects <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </section>
+
 
   </div>
 </div>
@@ -1571,7 +1593,7 @@ document.addEventListener('click',function(e){
   /* sticky apply */
   const stick=document.querySelector('.stick'),seen=new Set();
   const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));stick.classList.toggle('show',seen.size===0)});
-  document.querySelectorAll('#top .cta,#enroll .tiers,#apply .cta').forEach(el=>so.observe(el));
+  document.querySelectorAll('#top .cta,#enroll .tiers,#apply .cta,#resources .rawst,footer').forEach(el=>so.observe(el));
 
   /* plan accordion (phones) */
   const pkl=[...document.querySelectorAll('.pk')];
@@ -1649,7 +1671,8 @@ window.track=(ev,p={},mev,std)=>{(window.TRACK.log=window.TRACK.log||[]).push([e
 const PRICE=window.TARA_FULL?{pro:14999,master:23999}:{pro:7999,master:14999};
 const where=el=>{if(el.classList.contains('stick'))return 'sticky_bar';if(el.classList.contains('urg'))return 'top_ticker';if(el.id==='finalbtn')return 'final_cta';const s=el.closest('section,header,footer,[id]');return s&&s.id?s.id:(s?s.tagName.toLowerCase():'page')};
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',loc=where(a);
-  if(a.dataset.plan){const pl=a.dataset.plan,v=PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}
+  if(a.dataset.res)track('resource_open',{location:a.dataset.res},'ResourceOpen');
+  else if(a.dataset.plan){const pl=a.dataset.plan,v=PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}
   else if(h==='#enroll')track('join_now_click',{location:loc},'JoinNowClick');
   else if(h.includes('calendly.com'))track('book_call_click',{location:loc},'Schedule',true);
   else if(h.includes('wa.me'))track('whatsapp_click',{location:loc},'Contact',true);

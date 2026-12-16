@@ -75,7 +75,7 @@ section{padding:clamp(56px,7.5vw,112px) var(--pad);max-width:1480px;margin:0 aut
 fieldset{border:0;padding:0;min-width:0}.pick{display:grid;gap:10px;margin-top:10px}.pick label,.agree{display:flex;gap:13px;align-items:flex-start;padding:17px;border:1.5px solid #8d8a6f;border-radius:12px;background:#fffefa;cursor:pointer;transition:background .25s}.pick b{font-weight:600}
 .pick label:has(:checked),.agree:has(:checked){background:#e6eed9;border-color:#4b6039;box-shadow:inset 0 0 0 1px #4b6039}.pick input,.agree input{flex:none;width:23px;height:23px;margin:2px 0 0;accent-color:#3c4f2d}
 .err{color:#a32e0c;font-size:16px;font-weight:600}.err:empty{display:none}.f input[aria-invalid=true]{border-color:#a32e0c;box-shadow:inset 0 0 0 1px #a32e0c}.hp{position:absolute;left:-9999px}form .btn{width:100%}
-.done{padding:clamp(30px,6vw,90px);display:grid;gap:22px;justify-items:start;outline:0}.done h2{font-size:clamp(58px,9vw,140px)}.done p{font-size:clamp(19px,1.7vw,23px);max-width:28em}
+.done{padding:clamp(30px,6vw,90px);display:grid;gap:22px;justify-items:start;outline:0}.done h2{font-size:clamp(58px,9vw,140px)}.done p{font-size:clamp(19px,1.7vw,23px);max-width:28em}.done b{font-weight:600}#grp .btn{margin-top:22px}.more{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 
 details{margin-top:clamp(24px,3vw,40px);padding:0 clamp(20px,3vw,40px)}summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:80px;font-size:22px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:34px;font-weight:400;line-height:1;color:var(--clay)}details[open] summary::after{content:"\2212"}
 .rules{list-style:disc;padding:0 0 32px 20px}.rules li{padding:8px 24px 8px 4px;break-inside:avoid}.rules li::marker{color:var(--clay)}.legal{font-size:16px;max-width:74ch;margin-top:22px}
@@ -95,7 +95,7 @@ footer{background:#f3f0e0e6;padding:20px var(--pad) 26px;font-size:16px}footer n
   <div class="sheet prize"><div class="pz"><div>First prize<b>₹10,000</b></div><div>Second prize<b>₹5,000</b></div></div><a class="btn" id="cta" href="#register">Register now</a><p id="ctanote">Open till 21 Dec</p></div></section>
 
 <section class="how" id="how"><h2>How it works</h2><ol>
-  <li class="sheet st" data-a="2026-12-16" data-b="2026-12-22"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></div><div class="when">Till 21 Dec</div><h3>Register</h3><p>Fill the form on this page. Only registered entries count.</p></li>
+  <li class="sheet st" data-a="2026-12-16" data-b="2026-12-22"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></div><div class="when">Till 21 Dec</div><h3>Register</h3><p>Fill the form on this page, then join our WhatsApp group.</p></li>
   <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 20h16"/></svg></div><div class="when">23 Dec</div><h3>Get the footage</h3><p>Download it from this page, or shoot your own.</p></li>
   <li class="sheet st" data-a="2026-12-23" data-b="2026-12-28"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.600"/><circle cx="6" cy="18" r="2.600"/><path d="M8.200 7.600 20 17M8.200 16.400 20 7"/></svg></div><div class="when">23 to 27 Dec</div><h3>Edit</h3><p>Make it 30 to 60 seconds long. Any ratio is fine.</p></li>
   <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div><div class="when">By 27 Dec, 11:59 PM</div><h3>Post on Instagram</h3><p>Tag and collab with @project.taraa on Instagram.</p></li>
@@ -129,11 +129,14 @@ footer{background:#f3f0e0e6;padding:20px var(--pad) 26px;font-size:16px}footer n
     <button class="btn">Register</button>
     <p class="err" id="e-form" role="alert"></p>
   </form></div>
-  <div class="sheet done" id="done" hidden tabindex="-1"><h2>You’re in.</h2><p id="donetxt">Come back to this page on 23 Dec for the raw footage and the launch brief.</p><a class="btn" href="https://www.instagram.com/neverstudio.in/" target="_blank" rel="noopener noreferrer">Follow @neverstudio.in</a></div>
+  <div class="sheet done" id="done" hidden tabindex="-1"><h2 id="doneh">You’re in.</h2>
+    <div id="grp" hidden><p><b>One last step:</b> join the challenge WhatsApp group. Everyone who registers must join.</p><a class="btn" id="wa" target="_blank" rel="noopener noreferrer">Join WhatsApp group</a></div>
+    <p id="donetxt">Come back to this page on 23 Dec for the raw footage and the launch brief.</p><a class="more" href="https://www.instagram.com/neverstudio.in/" target="_blank" rel="noopener noreferrer">Follow @neverstudio.in</a></div>
   <div class="sheet done" id="closed" hidden><h2 style="font-size:clamp(42px,5.4vw,84px)">Registration is closed</h2><p>Already registered? Post your entry by 27 Dec, 11:59 PM. Follow us for the results and the next challenge.</p><a class="btn" href="https://www.instagram.com/neverstudio.in/" target="_blank" rel="noopener noreferrer">Follow @neverstudio.in</a></div></section>
 
 <section id="rules"><h2>Rules</h2><details class="sheet" open><summary>Full rules</summary><ul class="rules">
     <li>Register on neverstudio.in/challenge before the deadline. Unregistered entries don’t count.</li>
+    <li>After registering, you must join the challenge WhatsApp group. The link appears as soon as you register.</li>
     <li>One entry per person. It must be your own edit. NeverStudio may ask for a timeline screenshot as proof.</li>
     <li>Post a reel, 30–60 seconds long, from a <b>public</b> account by 27 Dec, 11:59 PM. Any ratio is fine.</li>
     <li>On Instagram, tag @project.taraa and add @project.taraa as a collaborator on the post.</li>
@@ -214,11 +217,13 @@ F.onsubmit=async e=>{e.preventDefault();$('e-form').textContent='';
   B.disabled=true;B.textContent='Registering…';
   let r,j={};try{r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});j=await r.json()}catch(_){}
   B.disabled=false;B.textContent='Register';
-  if(r&&r.ok&&j.ok){$('regbox').hidden=true;$('done').hidden=false;D.off=true;dk();$('done').focus({preventScroll:true});$('register').scrollIntoView();
-    if(scene)scene.gust(1.5);
+  const finish=()=>{if(/^https:\/\/chat\.whatsapp\.com\//.test(j.group||'')){$('wa').href=j.group;$('grp').hidden=false}
+    $('regbox').hidden=true;$('done').hidden=false;D.off=true;dk();$('done').focus({preventScroll:true});$('register').scrollIntoView()};
+  if(r&&r.ok&&j.ok){finish();if(scene)scene.gust(1.5);
     send('challenge_register','option '+b.option);if(window.fbq)fbq('track','Lead',{content_name:'Launch Video Challenge'});return}
   if(j.error==='fields')return mark(j.fields);
   if(j.error==='closed')return close();
+  if(j.error==='duplicate'&&j.group){$('doneh').textContent='You’re already registered.';$('doneh').style.fontSize='clamp(42px,5.4vw,84px)';return finish()}
   if(j.error==='duplicate')return $('e-form').textContent='This Instagram handle or number is already registered. You don’t need to register again.';
   $('e-form').innerHTML='Your registration wasn’t saved. Try again, or <a href="https://wa.me/917842946957?text='+encodeURIComponent('Hi, the Launch Video Challenge registration form is not working for me.')+'" target="_blank" rel="noopener noreferrer">tell us on WhatsApp</a>.';
 };

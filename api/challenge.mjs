@@ -70,8 +70,9 @@ export default async function handler(req, res) {
       body: JSON.stringify(row), signal: AbortSignal.timeout(25000),
     });
     const out = JSON.parse(await r.text()); // a Google error page is HTML, so this throws
-    if (out.ok === true) return send(res, 200, { ok: true });
-    if (out.error === 'duplicate') return send(res, 409, { error: 'duplicate' });
+    const group = process.env.CHALLENGE_GROUP_URL; // shown only to people who are registered
+    if (out.ok === true) return send(res, 200, { ok: true, group });
+    if (out.error === 'duplicate') return send(res, 409, { error: 'duplicate', group });
     throw new Error('sheet said ' + String(out.error).slice(0, 80));
   } catch (e) {
     console.error('challenge failed', e.name, e.message.slice(0, 120)); // never log the person's details

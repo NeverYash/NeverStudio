@@ -196,7 +196,7 @@ const status=()=>fetch(api).then(r=>r.json()).then(s=>{
   if(s.open===false)close();
   $('f-locked').hidden=s.footage!=='locked';$('f-soon').hidden=s.footage!=='soon';$('f-ready').hidden=s.footage!=='ready';
   if(s.footage==='ready'){$('dl').href=s.url;if(s.brief){$('br').href=s.brief;$('br').hidden=false}$('donetxt').textContent='The raw footage is ready. Download it from the section above and start cutting.'}
-  if(s.open===false){$('cta').href='#footage';$('cta').textContent='Get the footage';$('ctanote').textContent='Registration is closed'}
+  if(s.open===false){$('cta').href='#footage';$('cta').textContent=s.footage==='locked'?'Footage opens 23 Dec':'Get the footage';$('ctanote').textContent='Registration is closed'}
 }).catch(()=>{});
 status();clock();ct=setInterval(clock,100);
 ['dl','br'].forEach(i=>$(i).addEventListener('click',()=>send('challenge_footage',i==='dl'?'footage':'brief')));

@@ -2,8 +2,10 @@
 import { pipe, ready, PRE, day, clientIp, send } from './_store.mjs';
 
 const EVENTS = new Set(['page_view', 'section_view', 'pricing_view', 'join_now_click', 'begin_checkout', 'book_call_click',
-  'whatsapp_click', 'contact_click', 'video_play_tap', 'video_progress', 'video_complete', 'testimonial_play', 'syllabus_open', 'faq_open', 'resource_open']);
-const PEOPLE = new Set(['page_view', 'pricing_view', 'join_now_click', 'begin_checkout', 'book_call_click', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open']);
+  'whatsapp_click', 'contact_click', 'video_play_tap', 'video_progress', 'video_complete', 'testimonial_play', 'syllabus_open', 'faq_open', 'resource_open',
+  'challenge_view', 'challenge_register', 'challenge_footage']);
+const PEOPLE = new Set(['page_view', 'pricing_view', 'join_now_click', 'begin_checkout', 'book_call_click', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open',
+  'challenge_view', 'challenge_register', 'challenge_footage']);
 const SPLIT = new Set(['page_view', 'pricing_view', 'begin_checkout']);
 const FEED = new Set(['join_now_click', 'begin_checkout', 'book_call_click', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open']);
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp\/|curl|python/i;
@@ -42,7 +44,7 @@ export default async function handler(req, res) {
     if (PEOPLE.has(ev)) c.push(['PFADD', `${PRE}u:${d}:${ev}`, b.v]);
     if (FEED.has(ev)) c.push(['LPUSH', PRE + 'feed', JSON.stringify([Date.now(), ev, label, src, dev])], ['LTRIM', PRE + 'feed', 0, 99]);
     if (first && PEOPLE.has(ev)) c.push(['EXPIRE', `${PRE}u:${d}:${ev}`, 34560000]);
-    if (first && ev === 'page_view') c.push(['EXPIRE', key, 34560000]);
+    if (first && (ev === 'page_view' || ev === 'challenge_view')) c.push(['EXPIRE', key, 34560000]);
     await pipe(c);
     send(res, 204);
   } catch (e) {

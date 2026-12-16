@@ -1,5 +1,6 @@
 {
   "rewrites": [{ "source": "/stats", "destination": "/stats.html" }],
+  "redirects": [{ "source": "/challenege", "destination": "/challenge", "permanent": false }],
   "headers": [
     {
       "source": "/assets/(.*)",

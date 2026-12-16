@@ -1244,18 +1244,25 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 .pk.prem .pemi{color:var(--b50)}.pk.prem .pemi a{color:#d9efbf}
 .pk .pnote{margin:0 20px 20px}
 @media (min-width:900px){.pk .pemi{margin:-18px 30px 6px}}
-/* ---------- v53: free resources (raw footage) ---------- */
-.rawst{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);max-width:980px;margin-top:clamp(22px,3vw,36px)}
-.rawst img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:clamp(10px,1.4vw,18px)}
-.rawgo{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
-.rawgo span{font-size:14.5px;line-height:1.4;color:var(--b500);max-width:38ch}
-@media (max-width:640px){.rawst{grid-template-columns:repeat(3,minmax(0,1fr))}.rawst img:nth-child(n+4){display:none}.rawgo .btn{width:100%;justify-content:center;min-height:54px}}
-.resh{position:relative;z-index:2}.resh h3{font:400 clamp(28px,3vw,36px)/1.1 var(--serif)}.resh p{margin-top:6px;font-size:16px;line-height:1.45;color:var(--soft);max-width:44ch}
-#resources{overflow:clip}#resources>.resh{margin-top:clamp(26px,3.4vw,44px)}#resources .rawst{margin-top:18px}
-.sfxc{position:relative;z-index:2;max-width:980px;margin-top:clamp(30px,4vw,52px);padding:clamp(22px,3vw,34px);border-radius:24px;background:var(--b900);color:var(--b50);--soft:#b9c4b3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px 32px}
-.sfxc .wavf{grid-column:1/-1;grid-row:2;display:block;width:100%;height:auto;fill:#8fae7c}
-.sfxc .btn{background:var(--b200);color:var(--b900)}
-@media (max-width:640px){.sfxc{grid-template-columns:minmax(0,1fr)}.sfxc .btn{width:100%;justify-content:center;min-height:54px}}
+/* ---------- v53: free resources, two compact folders ---------- */
+#resources{overflow:clip;padding-top:clamp(24px,3vw,36px);padding-bottom:clamp(24px,3vw,36px)}
+#resources>.ghost{display:none}
+#resources h2{position:relative;z-index:2;font-size:clamp(32px,3.6vw,46px)}
+.folds{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);max-width:980px;margin-top:18px}
+.fold{display:flex;align-items:center;gap:24px;padding:20px 24px;border-radius:22px;background:var(--b900);color:var(--b50);text-decoration:none;box-shadow:0 0 0 2px #8fae7c,0 18px 30px -20px rgba(20,26,19,.8)}
+.fpic{position:relative;flex:none;width:124px;height:100px;display:block}
+.fb,.ff{position:absolute;left:0;right:0;bottom:0;display:block}
+.fb{height:76px;border-radius:4px 12px 12px 12px;background:#7d9c6f}
+.fb::before{content:"";position:absolute;left:0;top:-10px;width:50px;height:16px;border-radius:8px 10px 0 0;background:inherit}
+.ff{height:54px;border-radius:10px 10px 12px 12px;background:linear-gradient(180deg,#d3e4b4,#b3cc93)}
+.fpic img,.snd{position:absolute;bottom:22px;left:50%;width:38px;height:62px;margin-left:-19px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 2px #fff;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.snd{display:grid;place-items:start center;padding-top:9px;background:#f4f7f2;color:#3d5539}.snd svg{width:22px;height:22px;fill:none}
+.fpic>:nth-child(2){transform:translateX(-34px) rotate(-8deg)}.fpic>:nth-child(4){transform:translateX(34px) rotate(8deg)}.fpic>:nth-child(3){transform:translateY(-6px)}
+.ftx{min-width:0;display:block}.ftx b{display:block;font:400 clamp(24px,2.3vw,30px)/1.08 var(--serif)}
+.ftx>span{display:block;margin-top:5px;font-size:14.5px;line-height:1.35;color:#b9c4b3}
+.ftx em{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-style:normal;font-size:15px;font-weight:600;color:#d9efbf}.ftx em svg{width:14px;height:14px}
+@media (hover:hover){.fold:hover .fpic>:nth-child(2){transform:translate(-36px,-7px) rotate(-11deg)}.fold:hover .fpic>:nth-child(3){transform:translateY(-14px)}.fold:hover .fpic>:nth-child(4){transform:translate(36px,-7px) rotate(11deg)}}
+@media (max-width:760px){.fold{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 14px 16px;border-radius:20px}.fpic{width:112px;height:94px}.ftx{display:flex;flex-direction:column;flex:1}.ftx b{font-size:23px}.ftx em{margin-top:auto;padding-top:10px}}
 </style>
 </head>
 <body>
@@ -1477,12 +1484,8 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 
     <!-- ============ 10 : FREE RESOURCES ============ -->
     <section class="sheet tint" id="resources" aria-labelledby="rsh2">
-      <div class="meta"><div>Project Tara / Free resources</div><div>10</div></div>
-      <div class="shead"><h2 id="rsh2">Free files to <em>practise with.</em></h2><p class="lede">Raw footage and sound effects, free to download. Use them to build your first edits.</p></div>
-      <div class="resh"><h3>Raw footage</h3><p>10 talking-head clips to cut, caption and grade.</p></div>
-      <a class="rawst" href="https://drive.google.com/drive/folders/1oO1X86CvGyGKtfY5-lOOOeGrui-Y3Xez?usp=sharing" target="_blank" rel="noopener noreferrer" data-res="raw_footage" tabindex="-1" aria-hidden="true"><img src="/assets/raw-1.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-2.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-3.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-4.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-5.jpg" alt="" width="360" height="640" loading="lazy"></a>
-      <div class="rawgo"><a class="btn" href="https://drive.google.com/drive/folders/1oO1X86CvGyGKtfY5-lOOOeGrui-Y3Xez?usp=sharing" target="_blank" rel="noopener noreferrer" data-res="raw_footage">Get the raw files <svg aria-hidden="true"><use href="#arrow"/></svg></a><span>Opens Google Drive. Most clips are over 100 MB, so use a laptop on Wi-Fi.</span></div>
-      <div class="sfxc"><div class="resh"><h3>A free sound effects pack</h3><p>Whooshes, clicks, risers, glitches, camera shutters, typing and ambience.</p></div><svg class="wavf" viewBox="0 0 634 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="0" y="37.7" width="4" height="4.6" rx="2"/><rect x="10" y="21.8" width="4" height="36.5" rx="2"/><rect x="20" y="15.6" width="4" height="48.9" rx="2"/><rect x="30" y="11.4" width="4" height="57.1" rx="2"/><rect x="40" y="10.8" width="4" height="58.5" rx="2"/><rect x="50" y="27.2" width="4" height="25.6" rx="2"/><rect x="60" y="26.4" width="4" height="27.1" rx="2"/><rect x="70" y="14.4" width="4" height="51.3" rx="2"/><rect x="80" y="6.9" width="4" height="66.2" rx="2"/><rect x="90" y="2.7" width="4" height="74.6" rx="2"/><rect x="100" y="17.0" width="4" height="46.0" rx="2"/><rect x="110" y="24.8" width="4" height="30.4" rx="2"/><rect x="120" y="24.4" width="4" height="31.2" rx="2"/><rect x="130" y="16.9" width="4" height="46.3" rx="2"/><rect x="140" y="9.6" width="4" height="60.9" rx="2"/><rect x="150" y="19.2" width="4" height="41.5" rx="2"/><rect x="160" y="22.4" width="4" height="35.2" rx="2"/><rect x="170" y="30.9" width="4" height="18.1" rx="2"/><rect x="180" y="31.2" width="4" height="17.6" rx="2"/><rect x="190" y="25.9" width="4" height="28.1" rx="2"/><rect x="200" y="34.3" width="4" height="11.4" rx="2"/><rect x="210" y="29.4" width="4" height="21.1" rx="2"/><rect x="220" y="28.7" width="4" height="22.6" rx="2"/><rect x="230" y="34.8" width="4" height="10.4" rx="2"/><rect x="240" y="22.4" width="4" height="35.3" rx="2"/><rect x="250" y="19.9" width="4" height="40.3" rx="2"/><rect x="260" y="13.0" width="4" height="54.0" rx="2"/><rect x="270" y="14.8" width="4" height="50.5" rx="2"/><rect x="280" y="28.9" width="4" height="22.2" rx="2"/><rect x="290" y="24.0" width="4" height="32.0" rx="2"/><rect x="300" y="15.1" width="4" height="49.8" rx="2"/><rect x="310" y="5.0" width="4" height="70.0" rx="2"/><rect x="320" y="3.9" width="4" height="72.2" rx="2"/><rect x="330" y="18.4" width="4" height="43.1" rx="2"/><rect x="340" y="26.1" width="4" height="27.8" rx="2"/><rect x="350" y="23.4" width="4" height="33.2" rx="2"/><rect x="360" y="12.1" width="4" height="55.9" rx="2"/><rect x="370" y="7.2" width="4" height="65.6" rx="2"/><rect x="380" y="18.4" width="4" height="43.2" rx="2"/><rect x="390" y="20.8" width="4" height="38.4" rx="2"/><rect x="400" y="33.3" width="4" height="13.4" rx="2"/><rect x="410" y="26.6" width="4" height="26.9" rx="2"/><rect x="420" y="22.4" width="4" height="35.2" rx="2"/><rect x="430" y="32.1" width="4" height="15.7" rx="2"/><rect x="440" y="29.1" width="4" height="21.7" rx="2"/><rect x="450" y="32.2" width="4" height="15.5" rx="2"/><rect x="460" y="32.8" width="4" height="14.5" rx="2"/><rect x="470" y="24.3" width="4" height="31.4" rx="2"/><rect x="480" y="25.0" width="4" height="30.0" rx="2"/><rect x="490" y="15.5" width="4" height="49.0" rx="2"/><rect x="500" y="19.4" width="4" height="41.1" rx="2"/><rect x="510" y="29.4" width="4" height="21.2" rx="2"/><rect x="520" y="22.6" width="4" height="34.7" rx="2"/><rect x="530" y="16.9" width="4" height="46.3" rx="2"/><rect x="540" y="4.4" width="4" height="71.2" rx="2"/><rect x="550" y="6.5" width="4" height="67.1" rx="2"/><rect x="560" y="18.2" width="4" height="43.5" rx="2"/><rect x="570" y="28.2" width="4" height="23.5" rx="2"/><rect x="580" y="22.9" width="4" height="34.3" rx="2"/><rect x="590" y="8.1" width="4" height="63.9" rx="2"/><rect x="600" y="6.0" width="4" height="67.9" rx="2"/><rect x="610" y="15.0" width="4" height="50.0" rx="2"/><rect x="620" y="20.6" width="4" height="38.9" rx="2"/><rect x="630" y="33.5" width="4" height="12.9" rx="2"/></svg><a class="btn" href="https://drive.google.com/drive/folders/1axE_WSr3bt4LS0Hw_q78dCbN_2dfy6Ev?usp=drive_link" target="_blank" rel="noopener noreferrer" data-res="sfx">Get the sound effects <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <h2 id="rsh2">Free files to <em>practise with.</em></h2>
+      <div class="folds"><a class="fold" href="https://drive.google.com/drive/folders/1oO1X86CvGyGKtfY5-lOOOeGrui-Y3Xez?usp=sharing" target="_blank" rel="noopener noreferrer" data-res="raw_footage"><span class="fpic" aria-hidden="true"><i class="fb"></i><img src="/assets/raw-1.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-3.jpg" alt="" width="360" height="640" loading="lazy"><img src="/assets/raw-4.jpg" alt="" width="360" height="640" loading="lazy"><i class="ff"></i></span><span class="ftx"><b>Raw footage</b><span>10 clips to cut and caption</span><em>Open folder <svg aria-hidden="true"><use href="#arrow"/></svg></em></span></a><a class="fold" href="https://drive.google.com/drive/folders/1axE_WSr3bt4LS0Hw_q78dCbN_2dfy6Ev?usp=drive_link" target="_blank" rel="noopener noreferrer" data-res="sfx"><span class="fpic" aria-hidden="true"><i class="fb"></i><span class="snd"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.500v3"/></svg></span><span class="snd"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 18.2V6.1l10-2.3v11.6a2.9 2.9 0 1 1-1.8-2.7V7.4l-6.4 1.5v9.3a2.9 2.9 0 1 1-1.8-2.7z"/></svg></span><span class="snd"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></span><i class="ff"></i></span><span class="ftx"><b>A free sound effects pack</b><span>Whooshes, clicks, risers and more</span><em>Open folder <svg aria-hidden="true"><use href="#arrow"/></svg></em></span></a></div>
     </section>
 
 
@@ -1593,7 +1596,7 @@ document.addEventListener('click',function(e){
   /* sticky apply */
   const stick=document.querySelector('.stick'),seen=new Set();
   const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));stick.classList.toggle('show',seen.size===0)});
-  document.querySelectorAll('#top .cta,#enroll .tiers,#apply .cta,#resources .rawst,footer').forEach(el=>so.observe(el));
+  document.querySelectorAll('#top .cta,#enroll .tiers,#apply .cta,#resources,footer').forEach(el=>so.observe(el));
 
   /* plan accordion (phones) */
   const pkl=[...document.querySelectorAll('.pk')];

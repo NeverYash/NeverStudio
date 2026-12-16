@@ -3,7 +3,8 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { pipe, ready, PRE, day, clientIp, send } from './_store.mjs';
 
 const sha = s => createHash('sha256').update(s).digest();
-const PEOPLE = ['page_view', 'pricing_view', 'begin_checkout', 'join_now_click', 'book_call_click', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open'];
+const PEOPLE = ['page_view', 'pricing_view', 'begin_checkout', 'join_now_click', 'book_call_click', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open',
+  'challenge_view', 'challenge_register', 'challenge_footage'];
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return send(res, 405);

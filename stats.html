@@ -68,6 +68,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywh
     <section class="card"><h2>Video</h2><p class="note">Plays, and how much was watched</p><div class="list" id="video"></div></section>
     <section class="card"><h2>Questions people open</h2><p class="note">These are the doubts they have before paying</p><div class="list" id="faq"></div></section>
     <section class="card"><h2>Phone or computer</h2><div class="scroll"><table><thead><tr><th>Device</th><th>Visits</th><th>Saw prices</th><th>Clicked pay</th></tr></thead><tbody id="dev"></tbody></table></div></section>
+    <section class="card wide"><h2>Launch video challenge</h2><p class="note">People on neverstudio.in/challenge. Full entries are in your Google Sheet.</p><div class="list" id="chal"></div></section>
     <section class="card wide"><h2>Latest actions</h2><ul class="feed" id="feed"></ul></section>
   </div>
   <div class="foot"><label><input type="checkbox" id="me"> Don't count my visits from this browser</label><span><button class="link" id="re">Refresh</button> &nbsp; <button class="link" id="out">Log out</button></span></div>
@@ -102,6 +103,7 @@ function draw(D){const T=D.total,P=D.people,v=P.page_view,s=P.pricing_view,c=P.b
   table($('src'),split(T,'s'),SRC);table($('dev'),split(T,'d'),{phone:'Phone',tablet:'Tablet',computer:'Computer'});
   bars($('depth'),Object.keys(SEC).map(k=>[SEC[k],T['l|section_view|'+k]||0]));
   bars($('video'),[['Played',T['e|video_play_tap']||0],...[25,50,75].map(p=>['Watched '+p+'%',T['l|video_progress|'+p]||0]),['Watched to the end',T['e|video_complete']||0]]);
+  bars($('chal'),[['Visited the challenge page',P.challenge_view],['Registered',P.challenge_register],['Opened the footage',P.challenge_footage]],0,'No challenge visitors yet');
   bars($('faq'),labels(T,'faq_open').slice(0,9));
   $('feed').replaceChildren();if(!D.feed.length)$('feed').append(el('li','note','Nothing yet'));
   for(const [t,e,l,sr,dv] of D.feed){const li=el('li');li.append(el('span','',(ACT[e]||e)+(e==='begin_checkout'?' for '+plan(l):e==='resource_open'?': '+(l==='sfx'?'sound effects':'raw footage'):'')),el('span','',[SRC[sr]||sr,dv,new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})].join(' · ')));$('feed').append(li)}

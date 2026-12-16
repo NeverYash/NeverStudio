@@ -78,8 +78,8 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const pl=(k,one,many)=>k.toLocaleString('en-IN')+' '+(k===1?one:many),fmt=k=>(k||0).toLocaleString('en-IN');
 const dayName=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
 const SRC={direct:'Direct or unknown',instagram:'Instagram',youtube:'YouTube',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',linkedin:'LinkedIn',x:'X'};
-const SEC={for:"Who it's for",curriculum:'Curriculum',results:'Student results',mentors:'Instructors',experience:'Experience',enroll:'Prices',faq:'FAQ',apply:'Final call to join'};
-const ACT={join_now_click:'Tapped Join Now',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus'};
+const SEC={for:"Who it's for",curriculum:'Curriculum',results:'Student results',mentors:'Instructors',experience:'Experience',enroll:'Prices',faq:'FAQ',apply:'Final call to join',resources:'Free resources'};
+const ACT={join_now_click:'Tapped Join Now',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus',resource_open:'Opened free files'};
 const plan=s=>s==='pro'?'Pro':s==='master'?'Master':s;
 function bars(box,rows,max,empty){box.replaceChildren();if(!rows.some(r=>r[1])){box.append(el('p','note',empty||'Nothing yet'));return}
   max=max||Math.max(...rows.map(r=>r[1]));
@@ -98,13 +98,13 @@ function draw(D){const T=D.total,P=D.people,v=P.page_view,s=P.pricing_view,c=P.b
   bars($('funnel'),[['Visited the page',v],['Saw the prices',s,pc(s)],['Clicked a payment button',c,pc(c)]],v||1);
   cols($('cv'),D.daily,'visits','visit','visits');cols($('cp'),D.daily,'pay','click','clicks');
   bars($('plans'),[['Pro',T['l|begin_checkout|pro']||0],['Master',T['l|begin_checkout|master']||0]],0,'No payment clicks yet');
-  bars($('acts'),['video_play_tap','join_now_click','syllabus_open','whatsapp_click','book_call_click'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
+  bars($('acts'),['video_play_tap','join_now_click','syllabus_open','whatsapp_click','book_call_click','resource_open'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
   table($('src'),split(T,'s'),SRC);table($('dev'),split(T,'d'),{phone:'Phone',tablet:'Tablet',computer:'Computer'});
   bars($('depth'),Object.keys(SEC).map(k=>[SEC[k],T['l|section_view|'+k]||0]));
   bars($('video'),[['Played',T['e|video_play_tap']||0],...[25,50,75].map(p=>['Watched '+p+'%',T['l|video_progress|'+p]||0]),['Watched to the end',T['e|video_complete']||0]]);
   bars($('faq'),labels(T,'faq_open').slice(0,9));
   $('feed').replaceChildren();if(!D.feed.length)$('feed').append(el('li','note','Nothing yet'));
-  for(const [t,e,l,sr,dv] of D.feed){const li=el('li');li.append(el('span','',(ACT[e]||e)+(e==='begin_checkout'?' for '+plan(l):'')),el('span','',[SRC[sr]||sr,dv,new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})].join(' · ')));$('feed').append(li)}
+  for(const [t,e,l,sr,dv] of D.feed){const li=el('li');li.append(el('span','',(ACT[e]||e)+(e==='begin_checkout'?' for '+plan(l):e==='resource_open'?': '+(l==='sfx'?'sound effects':'raw footage'):'')),el('span','',[SRC[sr]||sr,dv,new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})].join(' · ')));$('feed').append(li)}
   $('when').textContent=(D.env==='production'?'Live site':'Test data ('+D.env+')')+' · updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
 }
 const gate=m=>{$('app').hidden=true;$('login').hidden=false;document.querySelector('.err').textContent=m||'';};

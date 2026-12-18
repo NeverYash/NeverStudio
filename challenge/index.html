@@ -120,6 +120,7 @@ footer{background:#f3f0e0e6;padding:20px var(--pad) 26px;font-size:16px}footer n
     <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
     <div class="f"><label for="handle">Instagram handle <small>the account you’ll post from</small></label><input id="handle" name="handle" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourhandle" maxlength="120" required aria-describedby="e-handle"><p class="err" id="e-handle"></p></div>
     <div class="f"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10-digit number" maxlength="20" required aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+    <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com" maxlength="120" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
     <div class="f"><label for="district">District or city</label><input id="district" name="district" autocomplete="address-level2" maxlength="60" required aria-describedby="e-district"><p class="err" id="e-district"></p></div>
     <fieldset aria-describedby="e-option"><legend>Which option?</legend><div class="pick">
       <label><input type="radio" name="option" value="1" id="option"><span><b>Your footage, your idea</b></span></label>
@@ -206,15 +207,15 @@ const status=()=>fetch(api).then(r=>r.json()).then(s=>{
 status();clock();ct=setInterval(clock,100);
 ['dl','br'].forEach(i=>$(i).addEventListener('click',()=>send('challenge_footage',i==='dl'?'footage':'brief')));
 
-const MSG={name:'Enter your name.',handle:'Enter a valid Instagram handle, like @neverstudio.in.',phone:'Enter a 10-digit WhatsApp number.',district:'Enter your district or city.',option:'Pick one option.',rules:'Agree to the rules to register.'};
-const box={name:$('name'),handle:$('handle'),phone:$('phone'),district:$('district'),option:$('option'),rules:$('rules-ok')};
+const MSG={name:'Enter your name.',handle:'Enter a valid Instagram handle, like @neverstudio.in.',phone:'Enter a 10-digit WhatsApp number.',email:'Enter a valid email address.',district:'Enter your district or city.',option:'Pick one option.',rules:'Agree to the rules to register.'};
+const box={name:$('name'),handle:$('handle'),phone:$('phone'),email:$('email'),district:$('district'),option:$('option'),rules:$('rules-ok')};
 const mark=bad=>{for(const k in MSG){const on=bad.includes(k);$('e-'+k).textContent=on?MSG[k]:'';box[k].setAttribute('aria-invalid',on)}if(bad.length)box[bad[0]].focus()};
 const F=$('form'),B=F.querySelector('button');
 F.addEventListener('input',e=>{const k=e.target.name;if(MSG[k]){$('e-'+k).textContent='';box[k].setAttribute('aria-invalid',false)}});
 F.onsubmit=async e=>{e.preventDefault();$('e-form').textContent='';
-  const d=new FormData(F),b={name:d.get('name').trim(),handle:d.get('handle').trim(),phone:d.get('phone'),district:d.get('district').trim(),option:d.get('option')||'',rules:d.get('rules')==='on',website:d.get('website'),ref:Q.get('ref')||''};
+  const d=new FormData(F),b={name:d.get('name').trim(),handle:d.get('handle').trim(),phone:d.get('phone'),email:d.get('email').trim(),district:d.get('district').trim(),option:d.get('option')||'',rules:d.get('rules')==='on',website:d.get('website'),ref:Q.get('ref')||''};
   const ph=b.phone.replace(/\D/g,'').replace(/^(0|91)(?=\d{10}$)/,''),bad=[];
-  if(b.name.length<2)bad.push('name');if(!b.handle)bad.push('handle');if(!/^[6-9]\d{9}$/.test(ph))bad.push('phone');if(b.district.length<2)bad.push('district');if(!b.option)bad.push('option');if(!b.rules)bad.push('rules');
+  if(b.name.length<2)bad.push('name');if(!b.handle)bad.push('handle');if(!/^[6-9]\d{9}$/.test(ph))bad.push('phone');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email))bad.push('email');if(b.district.length<2)bad.push('district');if(!b.option)bad.push('option');if(!b.rules)bad.push('rules');
   mark(bad);if(bad.length)return;
   B.disabled=true;B.textContent='Registering…';
   let r,j={};try{r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});j=await r.json()}catch(_){}

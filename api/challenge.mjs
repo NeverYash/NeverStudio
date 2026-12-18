@@ -51,6 +51,7 @@ export default async function handler(req, res) {
     const row = {
       name: text(b.name, 80), handle: handle(b.handle),
       phone: String(b.phone ?? '').replace(/\D/g, '').replace(/^(0|91)(?=\d{10}$)/, ''),
+      email: String(b.email ?? '').trim().toLowerCase().slice(0, 120),
       district: text(b.district, 60), option: String(b.option ?? ''), rules: b.rules === true,
       ref: HANDLE.test(handle(b.ref)) ? handle(b.ref) : '',
     };
@@ -58,6 +59,7 @@ export default async function handler(req, res) {
     if (row.name.length < 2) bad.push('name');
     if (!HANDLE.test(row.handle)) bad.push('handle');
     if (!/^[6-9]\d{9}$/.test(row.phone)) bad.push('phone');
+    if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(row.email)) bad.push('email');
     if (row.district.length < 2) bad.push('district');
     if (!['1', '2'].includes(row.option)) bad.push('option');
     if (!row.rules) bad.push('rules');

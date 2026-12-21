@@ -1646,7 +1646,9 @@ document.addEventListener('click',function(e){
     src=q.get('utm_source')||(m?m[1]:h)||'direct';ss('tara_src',src);
   }
   const w=screen.width,dev=w<768?'phone':(w<1100&&navigator.maxTouchPoints>1?'tablet':'computer'),seen={};
+  let act='';const OUT={begin_checkout:'pay',whatsapp_click:'whatsapp',book_call_click:'call',resource_open:'resource'};
   window.taraSend=(e,l)=>{
+    if(OUT[e])act=OUT[e];else if(e!=='page_exit'&&e!=='section_view')act='';
     if(ls('tara_me')==='1')return;
     const k='tara_1_'+e,f=!(ss(k)||seen[k]);seen[k]=1;ss(k,'1');
     const body=JSON.stringify({e,l:l==null?'':String(l),v:vid,s:src,d:dev,f:f?1:0});
@@ -1659,6 +1661,11 @@ document.addEventListener('click',function(e){
     if(x.isIntersecting)t.set(x.target,setTimeout(()=>{io.unobserve(x.target);taraSend('section_view',x.target.id);if(x.target.id==='enroll')taraSend('pricing_view')},1000));
   }),{rootMargin:'-40% 0px -40% 0px'});
   document.querySelectorAll('section.sheet[id]').forEach(s=>io.observe(s));
+  /* where they leave: the section in the middle of the screen when the tab is closed or hidden. Sent each time; the server keeps only the last one per person per day */
+  const here=()=>{const m=innerHeight/2;let at='top';document.querySelectorAll('section.sheet[id]').forEach(x=>{if(x.getBoundingClientRect().top<=m)at=x.id});return at};
+  let gone=0;const bye=()=>{if(gone)return;gone=1;taraSend('page_exit',act||here())};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye();else{gone=0;act=''}});
+  addEventListener('pagehide',bye);
   document.querySelectorAll('details.syl>summary').forEach(m=>m.addEventListener('click',()=>m.parentNode.open||taraSend('syllabus_open')));
   document.querySelectorAll('#faq details>summary').forEach(m=>m.addEventListener('click',()=>m.parentNode.open||taraSend('faq_open',m.textContent.trim())));
 })();

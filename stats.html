@@ -65,6 +65,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywh
     <section class="card"><h2>Other things people did</h2><p class="note">Number of people</p><div class="list" id="acts"></div></section>
     <section class="card wide"><h2>Where visits come from</h2><p class="note">Add ?utm_source=name to a link to see it as its own row</p><div class="scroll"><table><thead><tr><th>Source</th><th>Visits</th><th>Saw prices</th><th>Clicked pay</th></tr></thead><tbody id="src"></tbody></table></div></section>
     <section class="card"><h2>How far down people get</h2><p class="note">Visits that stopped at each section for a second or more</p><div class="list" id="depth"></div></section>
+    <section class="card"><h2>Where people leave</h2><p class="note">What was on their screen when they closed the page or switched away. Counts each person once a day, at the last place they left.</p><div class="list" id="exit"></div></section>
     <section class="card"><h2>Video</h2><p class="note">Plays, and how much was watched</p><div class="list" id="video"></div></section>
     <section class="card"><h2>Questions people open</h2><p class="note">These are the doubts they have before paying</p><div class="list" id="faq"></div></section>
     <section class="card"><h2>Phone or computer</h2><div class="scroll"><table><thead><tr><th>Device</th><th>Visits</th><th>Saw prices</th><th>Clicked pay</th></tr></thead><tbody id="dev"></tbody></table></div></section>
@@ -102,6 +103,8 @@ function draw(D){const T=D.total,P=D.people,v=P.page_view,s=P.pricing_view,c=P.b
   bars($('acts'),['video_play_tap','join_now_click','syllabus_open','whatsapp_click','book_call_click','resource_open'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
   table($('src'),split(T,'s'),SRC);table($('dev'),split(T,'d'),{phone:'Phone',tablet:'Tablet',computer:'Computer'});
   bars($('depth'),Object.keys(SEC).map(k=>[SEC[k],T['l|section_view|'+k]||0]));
+  {const X=D.exits||{},OUTL={top:'Top of the page (left before scrolling)',pay:'Went to pay (Razorpay)',whatsapp:'Went to WhatsApp',call:'Went to book a call',resource:'Opened a free resource'};
+   bars($('exit'),[...['top',...Object.keys(SEC)].map(k=>[OUTL[k]||SEC[k],X[k]||0]),...['pay','whatsapp','call','resource'].map(k=>[OUTL[k],X[k]||0])].filter(r=>r[1]).sort((a,b)=>b[1]-a[1]),0,'Nothing yet')}
   bars($('video'),[['Played',T['e|video_play_tap']||0],...[25,50,75].map(p=>['Watched '+p+'%',T['l|video_progress|'+p]||0]),['Watched to the end',T['e|video_complete']||0]]);
   bars($('chal'),[['Visited the challenge page',P.challenge_view],['Registered',P.challenge_register],['Opened the footage',P.challenge_footage]],0,'No challenge visitors yet');
   bars($('faq'),labels(T,'faq_open').slice(0,9));

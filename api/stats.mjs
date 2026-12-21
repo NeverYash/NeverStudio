@@ -27,6 +27,7 @@ export default async function handler(req, res) {
       ...days.map(d => ['HGETALL', PRE + 'c:' + d]),
       ...PEOPLE.map(e => ['PFCOUNT', ...days.map(d => `${PRE}u:${d}:${e}`)]),
       ['LRANGE', PRE + 'feed', 0, 29],
+      ...days.map(d => ['HVALS', PRE + 'x:' + d]),
     ]);
     const total = {}, daily = [];
     days.forEach((d, i) => {
@@ -36,7 +37,9 @@ export default async function handler(req, res) {
     });
     const people = Object.fromEntries(PEOPLE.map((e, i) => [e, Number(out[n + i]) || 0]));
     const feed = (out[n + PEOPLE.length] || []).map(x => JSON.parse(x));
-    send(res, 200, { env: process.env.VERCEL_ENV || 'development', days: n, total, people, daily, feed });
+    const exits = {};
+    out.slice(n + PEOPLE.length + 1).forEach(a => (a || []).forEach(x => { exits[x] = (exits[x] || 0) + 1; }));
+    send(res, 200, { env: process.env.VERCEL_ENV || 'development', days: n, total, people, daily, feed, exits });
   } catch (e) {
     console.error('stats failed', e.message);
     send(res, 500, { error: 'server' });

@@ -3,9 +3,9 @@
 import { clientIp, send } from './_store.mjs';
 
 const REG_CLOSE = () => Date.parse(process.env.CHALLENGE_REG_CLOSE || '2026-12-21T23:59:59+05:30');
-const FOOTAGE_OPEN = Date.parse('2026-12-23T00:00:00+05:30');
+const FOOTAGE_OPEN = Date.parse('2026-12-22T00:00:00+05:30');
 
-// ?now=2026-12-23 shows a later date on local and preview builds only.
+// ?now=2026-12-22 shows a later date on local and preview builds only.
 function clock(req) {
   if (process.env.VERCEL_ENV !== 'production') {
     const t = Date.parse(new URL(req.url, 'http://x').searchParams.get('now') || '');

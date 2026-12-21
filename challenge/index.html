@@ -116,7 +116,7 @@ body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:9
 
 <section class="pane" id="our" hidden tabindex="-1"><a class="back" href="#pick">← Back to both options</a><div class="sheet foot">
   <p class="k">Our footage, your edit</p>
-  <div id="f-locked"><h2>Footage unlocks 23 December</h2><p class="lead">The download button appears right here at midnight. Everyone gets it at the same time.</p></div>
+  <div id="f-locked"><h2>Footage unlocks 22 December</h2><p class="lead">The download button appears right here at midnight. Everyone gets it at the same time.</p></div>
   <div id="f-soon" hidden><h2>Almost there</h2><p class="lead">We’re uploading the files. Check this page again shortly, or watch @neverstudio.in for the update.</p></div>
   <div id="f-ready" hidden><h2>Your footage is ready</h2><p class="lead">It opens in Google Drive. Download it before you start cutting.</p><div class="row"><a class="btn" id="dl" target="_blank" rel="noopener noreferrer">Download raw footage</a></div></div>
   
@@ -137,8 +137,8 @@ body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:9
 </div></section>
 
 <section class="how" id="how"><h2>Deadlines</h2><ol>
-  <li class="sheet st" data-a="2026-12-23" data-b="2026-12-25"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 20h16"/></svg></div><div class="when">23 Dec</div><h3 class="o">Get the footage</h3><p class="o">Download it from this page.</p><h3 class="y">Start shooting</h3><p class="y">Plan your video with the brief and shoot it your way.</p></li>
-  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.600"/><circle cx="6" cy="18" r="2.600"/><path d="M8.200 7.600 20 17M8.200 16.400 20 7"/></svg></div><div class="when">23 to 24 Dec</div><h3>Edit</h3><p>Up to 90 seconds. Vertical or horizontal.</p></li>
+  <li class="sheet st" data-a="2026-12-22" data-b="2026-12-25"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 20h16"/></svg></div><div class="when">22 Dec</div><h3 class="o">Get the footage</h3><p class="o">Download it from this page.</p><h3 class="y">Start shooting</h3><p class="y">Plan your video with the brief and shoot it your way.</p></li>
+  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.600"/><circle cx="6" cy="18" r="2.600"/><path d="M8.200 7.600 20 17M8.200 16.400 20 7"/></svg></div><div class="when">22 to 24 Dec</div><h3>Edit</h3><p>Up to 90 seconds. Vertical or horizontal.</p></li>
   <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div><div class="when">By 24 Dec, 11:59 PM</div><h3>Post on Instagram</h3><p>Tag and collab with <a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> on Instagram.</p></li>
   <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.300 5M17 6h3c0 3-1 4.500-3.300 5M12 15v4M8 20h8"/></svg></div><div class="when">January</div><h3>Results</h3><p>We announce both winners on @neverstudio.in.</p></li></ol></section>
 
@@ -146,7 +146,6 @@ body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:9
   <div class="sheet cap"><h3>How to add us as a collaborator</h3><ol><li>Before you share the reel on Instagram, tap <b>Tag people</b>.</li><li>Tap <b>Invite collaborators</b>.</li><li>Search for <b><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a></b> and select it.</li></ol><a class="btn lt igb" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">Open @project.taraa on Instagram</a></div></section>
 
 <section id="rules"><h2>Rules</h2><details class="sheet" open><summary>Full rules</summary><ul class="rules">
-    <li>Only people who registered on <a href="/challengeforyou">neverstudio.in/challengeforyou</a> by 21 Dec can enter. Unregistered entries don’t count.</li>
     <li>One entry per person. It must be your own edit. NeverStudio may ask for a timeline screenshot as proof.</li>
     <li>Post a video, up to 90 seconds long, from a <b>public</b> Instagram account by 24 Dec, 11:59 PM. Vertical (9:16) or horizontal (16:9).</li>
     <li>On Instagram, tag <a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> and add <a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> as a collaborator on the post.</li>
@@ -191,14 +190,14 @@ const show=()=>{const h=location.hash.slice(1),w=h==='our'||h==='your'?h:'';
 W.forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.way}));
 addEventListener('hashchange',show);show();
 
-/* the footage link comes from the server and only after 23 Dec, midnight India time */
+/* the footage link comes from the server and only after 22 Dec, midnight India time */
 const api='/api/challenge'+(Q.get('now')?'?now='+encodeURIComponent(Q.get('now')):'');
 const status=()=>fetch(api).then(r=>r.json()).then(s=>{
   $('f-locked').hidden=s.footage!=='locked';$('f-soon').hidden=s.footage!=='soon';$('f-ready').hidden=s.footage!=='ready';
   if(s.footage==='ready'&&/^https:\/\//.test(s.url||''))$('dl').href=s.url;
 }).catch(()=>{});
 status();
-const OPEN=Date.parse('2026-12-23T00:00:00+05:30');if(now()<OPEN&&OPEN-now()<864e5*3)setTimeout(status,OPEN-now()+1500);
+const OPEN=Date.parse('2026-12-22T00:00:00+05:30');if(now()<OPEN&&OPEN-now()<864e5*3)setTimeout(status,OPEN-now()+1500);
 $('dl').addEventListener('click',()=>send('challenge_footage','footage'));
 document.querySelectorAll('[data-pdf]').forEach(a=>a.addEventListener('click',()=>send('challenge_footage','brief')));
 })();

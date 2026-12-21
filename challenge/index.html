@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Launch Video Challenge: ₹10,000 First Prize · NeverStudio</title>
-<meta name="description" content="Edit the Project Tara launch video. First prize ₹10,000, second prize ₹5,000. For editors across Telangana and Andhra Pradesh. Register by 21 Dec.">
+<title>Launch Video Challenge: Pick your way · NeverStudio</title>
+<meta name="description" content="The Project Tara Launch Video Challenge is on. Edit our raw footage or shoot your own. Post by 24 Dec, 11:59 PM.">
 <link rel="canonical" href="https://www.neverstudio.in/challenge">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NeverStudio">
 <meta property="og:url" content="https://www.neverstudio.in/challenge">
-<meta property="og:title" content="Our launch. Your edit. ₹15,000 prize pool.">
-<meta property="og:description" content="The Project Tara Launch Video Challenge for editors across Telangana and Andhra Pradesh. Register by 21 Dec.">
+<meta property="og:title" content="The wait is finally over. Our footage or yours, your edit.">
+<meta property="og:description" content="Pick your way into the Project Tara Launch Video Challenge. ₹15,000 prize pool. Post by 24 Dec.">
 <meta property="og:image" content="https://www.neverstudio.in/challenge/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Our launch. Your edit. ₹15,000 prize pool. Register by 21 Dec.">
+<meta property="og:image:alt" content="Our launch. Your edit. ₹15,000 prize pool.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EFECDD">
 <link rel="icon" href="/favicon.ico">
@@ -85,62 +85,71 @@ footer{background:#f3f0e0e6;padding:20px var(--pad) 26px;font-size:16px}footer n
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) 430px;align-items:end;gap:60px}.how ol{grid-template-columns:repeat(5,1fr)}.st{display:block}.st .ic{margin-bottom:32px}.duo{grid-template-columns:1fr 1fr}.way{min-height:500px}.post{grid-template-columns:1fr 1fr;gap:70px;align-items:center}.reg{grid-template-columns:5fr 6fr;gap:70px}.rules{columns:2;column-gap:60px}}
 @media(max-width:899px){.veil{background:linear-gradient(#f3f0e04d,#f3f0e075 45%,#f3f0e059)}.dock{left:var(--pad)}.clock span{font-size:16px}.hero{padding-bottom:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* pick-one cards and their panels */
+button.way{all:unset;box-sizing:border-box;cursor:pointer;border-radius:22px;padding:clamp(26px,3.4vw,48px);color:#fdf9ec;display:flex;flex-direction:column;gap:22px;min-height:400px;box-shadow:inset 0 1px 0 #ffffff55,0 24px 54px #5a4a2440;transition:transform .5s var(--out),opacity .4s,filter .4s}
+button.way:hover{transform:translateY(-4px)}button.way:focus-visible{outline:3px solid var(--clay);outline-offset:4px}
+button.way .h{font-size:clamp(34px,3.7vw,56px);line-height:1;letter-spacing:-.04em;font-weight:600;margin-top:auto}button.way .p{max-width:27em}button.way .btn{align-self:flex-start;pointer-events:none}
+button.way.on{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 4px #fbf8ec,0 0 0 7px #2e3b24,0 24px 54px #5a4a2440}button.way.on .btn::after{content:" ✓";white-space:pre}
+button.way.off{opacity:.55;filter:saturate(.6)}button.way.off:hover{opacity:.85}
+.pane{padding-top:0;outline:0;animation:rise .7s var(--out)}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.st .y{display:none}body[data-way=your] .st .o{display:none}body[data-way=your] .st .y{display:block}
+body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:96px}.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+.pane .k{color:var(--clay)}.tips{padding:0;margin-top:clamp(28px,4vw,48px)}.tips ol{max-width:46em}
+.brief .row{margin-top:24px}.bl{display:grid;gap:clamp(22px,3vw,36px);margin-top:clamp(30px,4vw,52px)}.bl h3{font-size:clamp(22px,2vw,28px)}.bl p{margin-top:10px;max-width:40em}.bl b{font-weight:600}
+.nums{counter-reset:n;display:grid;gap:12px;margin-top:14px}.nums li{counter-increment:n;position:relative;padding-left:44px;max-width:40em}.nums li::before{content:counter(n);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:16px;color:#fff8ea;background:radial-gradient(circle at 35% 25%,#c76c44,#a44822)}
+.imp{border-left:4px solid var(--clay);padding-left:20px}.more-info{margin-top:clamp(26px,3vw,40px);font-weight:500}
+@media(min-width:900px){.bl{grid-template-columns:1fr 1fr;column-gap:70px}.bl>div:first-child,.bl .imp{grid-column:1/-1}.how ol{grid-template-columns:repeat(4,1fr)}button.way{min-height:500px}}
+@media(prefers-reduced-motion:reduce){.pane{animation:none}}
+.ig{font-weight:600;text-decoration:underline;text-decoration-color:#9a442077}.igb{margin-top:26px}.igb .ig{text-decoration:none}
 </style>
 </head>
 <body>
 <div class="still"></div><canvas id="scene" aria-hidden="true"></canvas><div class="veil"></div>
 <header><a href="/"><img src="/icons/logo-light.png" alt="NeverStudio" width="80" height="32"></a><a href="#rules">Rules</a></header>
 <main>
-<section class="hero" id="top"><div><p class="k">Project Tara Launch Video Challenge</p><h1><span>Our launch. </span><span>Your edit.</span></h1><p class="lead">Edit the Project Tara launch video, post it on your Instagram and win cash. Open to editors across Telangana and Andhra Pradesh.</p></div>
-  <div class="sheet prize"><div class="pz"><div>First prize<b>₹10,000</b></div><div>Second prize<b>₹5,000</b></div></div><a class="btn" id="cta" href="#register">Register now</a><p id="ctanote">Open till 21 Dec</p></div></section>
+<section class="hero" id="top"><div><p class="k">Project Tara Launch Video Challenge</p><h1><span>The wait is </span><span>finally over.</span></h1><p class="lead">Pick how you want to make your entry. Both ways have the same prizes and one shared leaderboard.</p></div>
+  <div class="sheet prize"><div class="pz"><div>First prize<b>₹10,000</b></div><div>Second prize<b>₹5,000</b></div></div><a class="btn" href="#pick">Pick your way</a><p>Post by 24 Dec, 11:59 PM</p></div></section>
 
-<section class="how" id="how"><h2>How it works</h2><ol>
-  <li class="sheet st" data-a="2026-12-16" data-b="2026-12-22"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></div><div class="when">Till 21 Dec</div><h3>Register</h3><p>Fill the form on this page, then join our WhatsApp group.</p></li>
-  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 20h16"/></svg></div><div class="when">23 Dec</div><h3>Get the footage</h3><p>Download it from this page, or shoot your own.</p></li>
-  <li class="sheet st" data-a="2026-12-23" data-b="2026-12-28"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.600"/><circle cx="6" cy="18" r="2.600"/><path d="M8.200 7.600 20 17M8.200 16.400 20 7"/></svg></div><div class="when">23 to 27 Dec</div><h3>Edit</h3><p>Make it 30 to 60 seconds long. Any ratio is fine.</p></li>
-  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div><div class="when">By 27 Dec, 11:59 PM</div><h3>Post on Instagram</h3><p>Tag and collab with @project.taraa on Instagram.</p></li>
-  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.300 5M17 6h3c0 3-1 4.500-3.300 5M12 15v4M8 20h8"/></svg></div><div class="when">January</div><h3>Results</h3><p>We announce both winners on @neverstudio.in.</p></li></ol></section>
+<section id="pick"><h2>Pick one</h2><p class="lead">Tap a card to see what you need.</p><div class="duo">
+  <button class="way b" type="button" data-way="our" aria-controls="our" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.600"/><circle cx="6" cy="18" r="2.600"/><path d="M8.200 7.600 20 17M8.200 16.400 20 7"/></svg></span><span class="h">Our footage, your edit</span><span class="p">No shooting needed. Download our raw footage and turn it into something only you could make.</span><span class="btn lt">Get the footage</span></button>
+  <button class="way a" type="button" data-way="your" aria-controls="your" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.500h11v9H3zM14 10.500l7-3.500v10l-7-3.500"/></svg></span><span class="h">Your footage, your edit</span><span class="p">Shoot it yourself and cut it your way. Follow the brief. Everything else is your call.</span><span class="btn lt">Read the brief</span></button></div></section>
 
-<section><h2>Two ways to enter</h2><p class="lead">Pick one. Both have the same prizes and one shared leaderboard.</p><div class="duo">
-  <div class="way a"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.500h11v9H3zM14 10.500l7-3.500v10l-7-3.500"/></svg></div><h3>Your footage, your idea</h3><p>Shoot it yourself and cut it your way. Cover the points in the launch brief. Everything else is your call.</p><a class="btn lt" href="#register" data-pick="1">Shoot my own</a></div>
-  <div class="way b"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.600"/><circle cx="6" cy="18" r="2.600"/><path d="M8.200 7.600 20 17M8.200 16.400 20 7"/></svg></div><h3>Our footage, your cut</h3><p>No shooting needed. Download our raw footage and turn it into something only you could make.</p><a class="btn lt" href="#register" data-pick="2">Use the raw footage</a></div></div></section>
-
-<section id="footage"><div class="sheet foot">
-  <div id="f-locked"><h2>Footage unlocks 23 December</h2><p class="lead">The raw footage and launch brief open right here. Everyone gets them at the same time.</p>
-    <div class="clock" id="clock" role="img" aria-label="Countdown to 23 December" hidden><div><b id="c0"><i class="t"></i><i class="u"></i><i class="t f"></i><i class="u f"></i></b><span>days</span></div><div><b id="c1"><i class="t"></i><i class="u"></i><i class="t f"></i><i class="u f"></i></b><span>hours</span></div><div><b id="c2"><i class="t"></i><i class="u"></i><i class="t f"></i><i class="u f"></i></b><span>minutes</span></div><div><b id="c3"><i class="t"></i><i class="u"></i><i class="t f"></i><i class="u f"></i></b><span>seconds</span></div></div></div>
+<section class="pane" id="our" hidden tabindex="-1"><a class="back" href="#pick">← Back to both options</a><div class="sheet foot">
+  <p class="k">Our footage, your edit</p>
+  <div id="f-locked"><h2>Footage unlocks 23 December</h2><p class="lead">The download button appears right here at midnight. Everyone gets it at the same time.</p></div>
   <div id="f-soon" hidden><h2>Almost there</h2><p class="lead">We’re uploading the files. Check this page again shortly, or watch @neverstudio.in for the update.</p></div>
-  <div id="f-ready" hidden><h2>The footage is open</h2><p class="lead">Download it and start cutting. Post your reel by 27 Dec, 11:59 PM.</p><div class="row"><a class="btn" id="dl" target="_blank" rel="noopener noreferrer">Download raw footage</a><a class="btn lt" id="br" target="_blank" rel="noopener noreferrer" hidden>Open launch brief</a></div></div>
+  <div id="f-ready" hidden><h2>Your footage is ready</h2><p class="lead">It opens in Google Drive. Download it before you start cutting.</p><div class="row"><a class="btn" id="dl" target="_blank" rel="noopener noreferrer">Download raw footage</a></div></div>
+  
 </div></section>
 
-<section class="post"><div><h2>Before you post</h2><ul class="chk" style="margin-top:22px"><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>30 to 60 seconds, any ratio</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Posted on Instagram from a public account</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>@project.taraa tagged on Instagram</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>@project.taraa added as an Instagram collaborator</li></ul></div>
-  <div class="sheet cap"><h3>How to add us as a collaborator</h3><ol><li>Before you share the reel on Instagram, tap <b>Tag people</b>.</li><li>Tap <b>Invite collaborators</b>.</li><li>Search for <b>@project.taraa</b> and select it.</li></ol></div></section>
+<section class="pane" id="your" hidden tabindex="-1"><a class="back" href="#pick">← Back to both options</a><div class="sheet foot brief">
+  <p class="k">Your footage, your edit</p><h2>The brief</h2><p class="lead">Everything you need to plan your video. Keep a copy if you like.</p>
+  <div class="row"><a class="btn" href="/challenge/project-tara-brief.pdf" download data-pdf>Download the brief (PDF)</a></div>
+  <div class="bl">
+    <div><h3>The idea</h3><p>Degrees and qualifications aren’t enough anymore. Whether you’re a student or working, practical skills matter, and communication, content creation and video editing are some of the most valuable ones.</p><p>For people who want to learn them, NeverStudio is launching <b>Project Tara</b>: a 3-month content creation and video editing program, from the basics to an advanced level. Build your video around this. Start with why skills matter, and bring in Project Tara as the natural answer.</p></div>
+    <div><h3>Story flow</h3><ol class="nums"><li>Show why skills matter, and why content creation is becoming such a valuable skill.</li><li>Introduce Project Tara: what people learn in 3 months and how they change.</li></ol></div>
+    <div><h3>Video</h3><p>Up to <b>90 seconds</b>. Vertical (9:16) or horizontal (16:9), both are fine.</p></div>
+    <div><h3>Your style</h3><p>Talking head, cinematic or voiceover: any approach works. You don’t have to show your face. Voiceover with visuals is fine, and you can use your own footage or stock footage.</p></div>
+    <div><h3>What we judge</h3><p>Creativity, storytelling, editing, overall execution, and how naturally Project Tara fits into your video.</p></div>
+    <div class="imp"><h3>One important thing</h3><p>Don’t make it look like a regular course ad. First help people see why skills matter and what content creation and video editing are worth. Then Project Tara should come in as the natural answer.</p></div>
+  </div>
+  <p class="more-info">More about Project Tara: <a href="/?utm_source=challenge">neverstudio.in</a></p>
+</div></section>
 
-<section id="register"><div class="reg" id="regbox"><div><h2>Register</h2><p class="lead">Open till 21 Dec. It’s free and takes a minute.</p></div>
-  <form class="sheet" id="form" novalidate>
-    <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-    <div class="f"><label for="handle">Instagram handle <small>the account you’ll post from</small></label><input id="handle" name="handle" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourhandle" maxlength="120" required aria-describedby="h-handle e-handle"><p class="hint" id="h-handle">Make sure this is a public account.</p><p class="err" id="e-handle"></p></div>
-    <div class="f"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10-digit number" maxlength="20" required aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
-    <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com" maxlength="120" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
-    <div class="f"><label for="district">District or city</label><input id="district" name="district" autocomplete="address-level2" maxlength="60" required aria-describedby="e-district"><p class="err" id="e-district"></p></div>
-    <fieldset aria-describedby="e-option"><legend>Which option?</legend><div class="pick">
-      <label><input type="radio" name="option" value="1" id="option"><span><b>Your footage, your idea</b></span></label>
-      <label><input type="radio" name="option" value="2"><span><b>Our footage, your cut</b></span></label></div><p class="err" id="e-option" style="margin-top:8px"></p></fieldset>
-    <div><label class="agree"><input type="checkbox" name="rules" id="rules-ok" aria-describedby="e-rules"><span>I’ve read the <a href="#rules">rules</a> and agree to them. The <a href="/privacy">privacy policy</a> explains how we use your details.</span></label><p class="err" id="e-rules" style="margin-top:8px"></p></div>
-    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button class="btn">Register</button>
-    <p class="err" id="e-form" role="alert"></p>
-  </form></div>
-  <div class="sheet done" id="done" hidden tabindex="-1"><h2 id="doneh">You’re in.</h2>
-    <div id="grp" hidden><p><b>One last step:</b> join the challenge WhatsApp group. Everyone who registers must join.</p><a class="btn" id="wa" target="_blank" rel="noopener noreferrer">Join WhatsApp group</a></div>
-    <p id="donetxt">Come back to this page on 23 Dec for the raw footage and the launch brief.</p><a class="more" href="https://www.instagram.com/neverstudio.in/" target="_blank" rel="noopener noreferrer">Follow @neverstudio.in</a></div>
-  <div class="sheet done" id="closed" hidden><h2 style="font-size:clamp(42px,5.4vw,84px)">Registration is closed</h2><p>Already registered? Post your entry by 27 Dec, 11:59 PM. Follow us for the results and the next challenge.</p><a class="btn" href="https://www.instagram.com/neverstudio.in/" target="_blank" rel="noopener noreferrer">Follow @neverstudio.in</a></div></section>
+<section class="how" id="how"><h2>Deadlines</h2><ol>
+  <li class="sheet st" data-a="2026-12-23" data-b="2026-12-25"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 20h16"/></svg></div><div class="when">23 Dec</div><h3 class="o">Get the footage</h3><p class="o">Download it from this page.</p><h3 class="y">Start shooting</h3><p class="y">Plan your video with the brief and shoot it your way.</p></li>
+  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.600"/><circle cx="6" cy="18" r="2.600"/><path d="M8.200 7.600 20 17M8.200 16.400 20 7"/></svg></div><div class="when">23 to 24 Dec</div><h3>Edit</h3><p>Up to 90 seconds. Vertical or horizontal.</p></li>
+  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div><div class="when">By 24 Dec, 11:59 PM</div><h3>Post on Instagram</h3><p>Tag and collab with <a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> on Instagram.</p></li>
+  <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.300 5M17 6h3c0 3-1 4.500-3.300 5M12 15v4M8 20h8"/></svg></div><div class="when">January</div><h3>Results</h3><p>We announce both winners on @neverstudio.in.</p></li></ol></section>
+
+<section class="post"><div><h2>Before you post</h2><ul class="chk" style="margin-top:22px"><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 90 seconds, 9:16 or 16:9</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Posted on Instagram from a public account</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> tagged on Instagram</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> added as an Instagram collaborator</li></ul></div>
+  <div class="sheet cap"><h3>How to add us as a collaborator</h3><ol><li>Before you share the reel on Instagram, tap <b>Tag people</b>.</li><li>Tap <b>Invite collaborators</b>.</li><li>Search for <b><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a></b> and select it.</li></ol><a class="btn lt igb" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">Open @project.taraa on Instagram</a></div></section>
 
 <section id="rules"><h2>Rules</h2><details class="sheet" open><summary>Full rules</summary><ul class="rules">
-    <li>Register on neverstudio.in/challenge before the deadline. Unregistered entries don’t count.</li>
-    <li>After registering, you must join the challenge WhatsApp group. The link appears as soon as you register.</li>
+    <li>Only people who registered on <a href="/challengeforyou">neverstudio.in/challengeforyou</a> by 21 Dec can enter. Unregistered entries don’t count.</li>
     <li>One entry per person. It must be your own edit. NeverStudio may ask for a timeline screenshot as proof.</li>
-    <li>Post a reel, 30–60 seconds long, from a <b>public</b> account by 27 Dec, 11:59 PM. Any ratio is fine.</li>
-    <li>On Instagram, tag @project.taraa and add @project.taraa as a collaborator on the post.</li>
+    <li>Post a video, up to 90 seconds long, from a <b>public</b> Instagram account by 24 Dec, 11:59 PM. Vertical (9:16) or horizontal (16:9).</li>
+    <li>On Instagram, tag <a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> and add <a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> as a collaborator on the post.</li>
     <li>Winners are announced in January on @neverstudio.in.</li>
     <li>NeverStudio can change these rules at any time. The latest rules will always be on this page.</li>
     <li>NeverStudio’s decision is final on everything in this challenge, including entries, winners and prizes.</li>
@@ -152,13 +161,9 @@ footer{background:#f3f0e0e6;padding:20px var(--pad) 26px;font-size:16px}footer n
 <section><div class="tara"><h2>What is Project Tara?</h2><p>A 3-month online program in Telugu that teaches video editing and content creation. The next batch starts 31 December. Trust us, we handle your career.</p><div class="row"><a class="btn lt" href="/?utm_source=challenge">See Project Tara</a><a href="https://www.instagram.com/neverstudio.in/" target="_blank" rel="noopener noreferrer">DM TARA to @neverstudio.in</a></div></div></section>
 </main>
 <footer><nav aria-label="Policies"><a href="/">NeverStudio</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/contact">Contact Us</a></nav></footer>
-<a class="btn dock" id="dock" href="#register">Register now</a>
 
 <script src="/challenge/scene.js"></script>
 <script>
-/* Meta Pixel: paste the Pixel ID here to switch it on. Lead fires only after a saved registration. */
-const PIXEL_ID='';
-if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView')}
 (()=>{
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
 /* anonymous counts for /stats, same random ID as the home page */
@@ -173,63 +178,29 @@ const skew=(Date.parse(Q.get('now')||'')||Date.now())-Date.now(),now=()=>Date.no
 document.querySelectorAll('.st[data-a]').forEach(c=>{const z=d=>Date.parse(d+'T00:00:00+05:30');if(now()>=z(c.dataset.a)&&now()<z(c.dataset.b))c.classList.add('now')});
 if(innerWidth<900)document.querySelector('details').open=false;
 document.querySelectorAll('a[href="#rules"]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('details').open=true}));
-document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`[name=option][value="${a.dataset.pick}"]`);r.checked=true;r.dispatchEvent(new Event('input',{bubbles:true}))}));
 
-/* the living background: a still picture sits underneath until (or in case) it cannot run */
 let scene=null;try{scene=window.Scene&&Scene($('scene'),matchMedia('(prefers-reduced-motion:reduce)').matches)}catch(e){console.warn(e)}
 if(scene){$('scene').classList.add('in');setTimeout(()=>scene.gust(.8),700)}
 
-/* floating button */
-const D=$('dock'),dk=()=>{const t=$('top').getBoundingClientRect().bottom,e=$('register').getBoundingClientRect().top;D.classList.toggle('up',!D.off&&t<innerHeight*.35&&e>innerHeight*.75)};addEventListener('scroll',dk,{passive:true});dk();
+/* pick one: the chosen way opens as its own view (/challenge#our or #your) and the other way is hidden. Back returns to both cards. */
+const W=[...document.querySelectorAll('[data-way]')];let was='';
+const show=()=>{const h=location.hash.slice(1),w=h==='our'||h==='your'?h:'';
+  document.body.classList.toggle('chosen',!!w);document.body.dataset.way=w;W.forEach(b=>{$(b.dataset.way).hidden=b.dataset.way!==w;b.setAttribute('aria-expanded',b.dataset.way===w)});
+  if(w){scrollTo(0,0);$(w).focus({preventScroll:true});if(scene&&was!==w)scene.gust(1.2)}else if(was)$('pick').scrollIntoView({block:'start'});
+  was=w};
+W.forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.way}));
+addEventListener('hashchange',show);show();
 
-/* flip clock: the top flap falls with the old number, the bottom flap lands with the new one */
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const flip=(b,s)=>{const old=b.dataset.v;if(old===s)return;b.dataset.v=s;const [t,u,ft,fu]=b.children,put=(e,v)=>e.dataset.n=v;
-  b.getAnimations({subtree:true}).forEach(a=>a.cancel());
-  put(t,s);if(!old||calm.matches||document.hidden||!ft.animate)return put(u,s);
-  put(u,old);put(ft,old);put(fu,s);
-  ft.animate([{visibility:'visible',transform:'rotateX(0)',filter:'brightness(1)'},{visibility:'visible',transform:'rotateX(-90deg)',filter:'brightness(.55)'}],{duration:230,easing:'cubic-bezier(.5,0,.9,.5)'});
-  fu.animate([{visibility:'visible',transform:'rotateX(90deg)',filter:'brightness(1.5)'},{visibility:'visible',transform:'rotateX(0)',filter:'brightness(1)',offset:.62},{visibility:'visible',transform:'rotateX(11deg)',offset:.8},{visibility:'visible',transform:'rotateX(0)'}],{delay:230,duration:370,easing:'ease-out'}).onfinish=()=>put(u,s)};
-
-/* countdown to 23 Dec, midnight India time */
-const OPEN=Date.parse('2026-12-23T00:00:00+05:30'),C=[0,1,2,3].map(i=>$('c'+i));let ct=0;
-const clock=()=>{const d=OPEN-now();if(d<=0){clearInterval(ct);$('clock').hidden=true;if(d>-9e5)setTimeout(status,1500);return}$('clock').hidden=false;
-  [d/864e5,d/36e5%24,d/6e4%60,d/1e3%60].forEach((v,i)=>{const s=String(Math.floor(v)).padStart(2,'0');flip(C[i],s)})};
-/* registration open or closed, footage locked or ready: decided by the server */
+/* the footage link comes from the server and only after 23 Dec, midnight India time */
 const api='/api/challenge'+(Q.get('now')?'?now='+encodeURIComponent(Q.get('now')):'');
-const close=()=>{$('regbox').hidden=true;$('closed').hidden=false;D.off=true;dk();document.querySelectorAll('[data-pick]').forEach(a=>a.hidden=true)};
 const status=()=>fetch(api).then(r=>r.json()).then(s=>{
-  if(s.open===false)close();
   $('f-locked').hidden=s.footage!=='locked';$('f-soon').hidden=s.footage!=='soon';$('f-ready').hidden=s.footage!=='ready';
-  if(s.footage==='ready'){$('dl').href=s.url;if(s.brief){$('br').href=s.brief;$('br').hidden=false}$('donetxt').textContent='The raw footage is ready. Download it from the section above and start cutting.'}
-  if(s.open===false){$('cta').href='#footage';$('cta').textContent=s.footage==='locked'?'Footage opens 23 Dec':'Get the footage';$('ctanote').textContent='Registration is closed'}
+  if(s.footage==='ready'&&/^https:\/\//.test(s.url||''))$('dl').href=s.url;
 }).catch(()=>{});
-status();clock();ct=setInterval(clock,100);
-['dl','br'].forEach(i=>$(i).addEventListener('click',()=>send('challenge_footage',i==='dl'?'footage':'brief')));
-
-const MSG={name:'Enter your name.',handle:'Enter a valid Instagram handle, like @neverstudio.in.',phone:'Enter a 10-digit WhatsApp number.',email:'Enter a valid email address.',district:'Enter your district or city.',option:'Pick one option.',rules:'Agree to the rules to register.'};
-const box={name:$('name'),handle:$('handle'),phone:$('phone'),email:$('email'),district:$('district'),option:$('option'),rules:$('rules-ok')};
-const mark=bad=>{for(const k in MSG){const on=bad.includes(k);$('e-'+k).textContent=on?MSG[k]:'';box[k].setAttribute('aria-invalid',on)}if(bad.length)box[bad[0]].focus()};
-const F=$('form'),B=F.querySelector('button');
-F.addEventListener('input',e=>{const k=e.target.name;if(MSG[k]){$('e-'+k).textContent='';box[k].setAttribute('aria-invalid',false)}});
-F.onsubmit=async e=>{e.preventDefault();$('e-form').textContent='';
-  const d=new FormData(F),b={name:d.get('name').trim(),handle:d.get('handle').trim(),phone:d.get('phone'),email:d.get('email').trim(),district:d.get('district').trim(),option:d.get('option')||'',rules:d.get('rules')==='on',website:d.get('website'),ref:Q.get('ref')||''};
-  const ph=b.phone.replace(/\D/g,'').replace(/^(0|91)(?=\d{10}$)/,''),bad=[];
-  if(b.name.length<2)bad.push('name');if(!b.handle)bad.push('handle');if(!/^[6-9]\d{9}$/.test(ph))bad.push('phone');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email))bad.push('email');if(b.district.length<2)bad.push('district');if(!b.option)bad.push('option');if(!b.rules)bad.push('rules');
-  mark(bad);if(bad.length)return;
-  B.disabled=true;B.textContent='Registering…';
-  let r,j={};try{r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});j=await r.json()}catch(_){}
-  B.disabled=false;B.textContent='Register';
-  const finish=()=>{if(/^https:\/\/chat\.whatsapp\.com\//.test(j.group||'')){$('wa').href=j.group;$('grp').hidden=false}
-    $('regbox').hidden=true;$('done').hidden=false;D.off=true;dk();$('done').focus({preventScroll:true});$('register').scrollIntoView()};
-  if(r&&r.ok&&j.ok){finish();if(scene)scene.gust(1.5);
-    send('challenge_register','option '+b.option);if(window.fbq)fbq('track','Lead',{content_name:'Launch Video Challenge'});return}
-  if(j.error==='fields')return mark(j.fields);
-  if(j.error==='closed')return close();
-  if(j.error==='duplicate'&&j.group){$('doneh').textContent='You’re already registered.';$('doneh').style.fontSize='clamp(42px,5.4vw,84px)';return finish()}
-  if(j.error==='duplicate')return $('e-form').textContent='This Instagram handle or number is already registered. You don’t need to register again.';
-  $('e-form').innerHTML='Your registration wasn’t saved. Try again, or <a href="https://wa.me/917842946957?text='+encodeURIComponent('Hi, the Launch Video Challenge registration form is not working for me.')+'" target="_blank" rel="noopener noreferrer">tell us on WhatsApp</a>.';
-};
+status();
+const OPEN=Date.parse('2026-12-23T00:00:00+05:30');if(now()<OPEN&&OPEN-now()<864e5*3)setTimeout(status,OPEN-now()+1500);
+$('dl').addEventListener('click',()=>send('challenge_footage','footage'));
+document.querySelectorAll('[data-pdf]').forEach(a=>a.addEventListener('click',()=>send('challenge_footage','brief')));
 })();
 </script>
 </body>

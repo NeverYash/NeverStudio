@@ -51,17 +51,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
 footer a{color:inherit;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
 
 /* ---------- hub ---------- */
-.feature{display:grid;gap:36px clamp(32px,6vw,84px);align-items:center;padding-block:clamp(44px,6vw,80px)}
-.feature p{margin-top:14px;color:var(--soft);max-width:34em}
-.feature .btn{margin-top:26px}
-.topics{list-style:none;padding:0;margin-top:22px;border-top:1px solid var(--hair)}
-.topics a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;border-bottom:1px solid var(--hair);color:var(--ink);text-decoration:none;font-weight:500}
-.topics a svg{width:14px;height:14px;flex:none;color:var(--b700)}
-.topics a:hover{color:var(--b700)}
-.files{background:var(--b100)}
-.files .wrap,.more .wrap{padding-block:clamp(44px,6vw,80px)}
-.files p.sub{margin-top:12px;color:var(--soft)}
-.folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:28px}
+.shelves{padding-block:clamp(36px,4vw,56px) clamp(20px,3vw,40px)}
+.shelf{display:grid;gap:22px clamp(32px,5vw,72px);padding-block:clamp(32px,4vw,52px);border-top:1px solid var(--hair)}
+.shelf h2{font-size:clamp(32px,3.4vw,42px)}
+.shelf p{margin-top:10px;max-width:32em;color:var(--soft)}
+.items{display:grid;gap:14px}
+.more{background:var(--b100)}
+.more .wrap{padding-block:clamp(44px,6vw,72px)}
 .fold{display:flex;align-items:center;gap:24px;padding:24px;border-radius:22px;background:var(--b900);color:var(--b50);text-decoration:none}
 .fpic{position:relative;flex:none;width:124px;height:100px;display:block}
 .fb,.ff{position:absolute;left:0;right:0;bottom:0}
@@ -77,8 +73,8 @@ footer a{color:inherit;font-size:15px;display:inline-flex;align-items:center;min
 .ftx em{font-style:normal;display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-weight:600;font-size:15px;color:#d9efbf}
 .more .wrap{display:grid;gap:20px 60px;align-items:center}
 .more p{margin-top:12px;color:var(--soft);max-width:36em}
-@media(min-width:900px){.feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.more .wrap{grid-template-columns:minmax(0,1fr) auto}}
-@media(max-width:760px){.fold{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 14px}.fpic{width:112px;height:94px}}
+@media(min-width:900px){.shelf{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.more .wrap{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:480px){.fold{gap:16px;padding:20px 16px}.fpic{width:104px;height:92px}}
 
 /* ---------- guide ---------- */
 .split{display:grid;gap:52px clamp(32px,5vw,72px);align-items:center}
@@ -137,5 +133,4 @@ footer a{color:inherit;font-size:15px;display:inline-flex;align-items:center;min
 .hero::before,.hero::after{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
 .hero::after{-webkit-mask-image:radial-gradient(70% 85% at 100% 0,#000,transparent);mask-image:radial-gradient(70% 85% at 100% 0,#000,transparent)}
 .hub .hero .wrap{padding-bottom:0}
-.hub .feature{padding-top:clamp(44px,5vw,64px)}
 .more .btn{justify-self:start}

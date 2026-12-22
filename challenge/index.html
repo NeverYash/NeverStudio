@@ -92,7 +92,7 @@ button.way .h{font-size:clamp(34px,3.7vw,56px);line-height:1;letter-spacing:-.04
 button.way.on{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 4px #fbf8ec,0 0 0 7px #2e3b24,0 24px 54px #5a4a2440}button.way.on .btn::after{content:" ✓";white-space:pre}
 button.way.off{opacity:.55;filter:saturate(.6)}button.way.off:hover{opacity:.85}
 .pane{padding-top:0;outline:0;animation:rise .7s var(--out)}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-.st .y{display:none}body[data-way=your] .st .o{display:none}body[data-way=your] .st .y{display:block}
+.chk .oo{display:none}body[data-way=our] .chk .oo{display:flex}.st .y{display:none}body[data-way=your] .st .o{display:none}body[data-way=your] .st .y{display:block}
 body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:96px}.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
 .pane .k{color:var(--clay)}.tips{padding:0;margin-top:clamp(28px,4vw,48px)}.tips ol{max-width:46em}
 .brief .row{margin-top:24px}.bl{display:grid;gap:clamp(22px,3vw,36px);margin-top:clamp(30px,4vw,52px)}.bl h3{font-size:clamp(22px,2vw,28px)}.bl p{margin-top:10px;max-width:40em}.bl b{font-weight:600}
@@ -101,6 +101,9 @@ body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:9
 @media(min-width:900px){.bl{grid-template-columns:1fr 1fr;column-gap:70px}.bl>div:first-child,.bl .imp{grid-column:1/-1}.how ol{grid-template-columns:repeat(4,1fr)}button.way{min-height:500px}}
 @media(prefers-reduced-motion:reduce){.pane{animation:none}}
 .ig{font-weight:600;text-decoration:underline;text-decoration-color:#9a442077}.igb{margin-top:26px}.igb .ig{text-decoration:none}
+/* the number the speaker mentions in the raw footage */
+.num{margin-top:26px;padding:20px 22px;border-radius:14px;background:#fffefa;border:1.5px solid #9a4420;max-width:34em}.num p{font-size:17px;line-height:1.42}.num p b{font-weight:600}
+.num div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}.num strong{font-size:clamp(30px,8vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:600;font-variant-numeric:tabular-nums}.num .btn{min-height:48px;padding:0 22px;font-size:17px}
 </style>
 </head>
 <body>
@@ -118,7 +121,7 @@ body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:9
   <p class="k">Our footage, your edit</p>
   <div id="f-locked"><h2>Footage unlocks 22 December</h2><p class="lead">The download button appears right here at midnight. Everyone gets it at the same time.</p></div>
   <div id="f-soon" hidden><h2>Almost there</h2><p class="lead">We’re uploading the files. Check this page again shortly, or watch @neverstudio.in for the update.</p></div>
-  <div id="f-ready" hidden><h2>Your footage is ready</h2><p class="lead">It opens in Google Drive. Download it before you start cutting.</p><div class="row"><a class="btn" id="dl" target="_blank" rel="noopener noreferrer">Download raw footage</a></div></div>
+  <div id="f-ready" hidden><h2>Your footage is ready</h2><p class="lead">It opens in Google Drive. Download it before you start cutting.</p><div class="row"><a class="btn" id="dl" target="_blank" rel="noopener noreferrer">Download raw footage</a></div><div class="num" id="num"><p><b>Show this number on screen.</b> When the person in the footage says “Call this number”, it must appear at that exact moment.</p><div><strong>7842946957</strong><button class="btn lt" type="button" id="cp" aria-live="polite">Copy number</button></div></div></div>
   
 </div></section>
 
@@ -142,7 +145,7 @@ body.chosen .hero,body.chosen #pick{display:none}body.chosen .pane{padding-top:9
   <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div><div class="when">By 24 Dec, 11:59 PM</div><h3>Post on Instagram</h3><p>Tag and collab with <a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> on Instagram.</p></li>
   <li class="sheet st"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.300 5M17 6h3c0 3-1 4.500-3.300 5M12 15v4M8 20h8"/></svg></div><div class="when">January</div><h3>Results</h3><p>We announce both winners on @neverstudio.in.</p></li></ol></section>
 
-<section class="post"><div><h2>Before you post</h2><ul class="chk" style="margin-top:22px"><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 90 seconds, 9:16 or 16:9</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Posted on Instagram from a public account</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> tagged on Instagram</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> added as an Instagram collaborator</li></ul></div>
+<section class="post"><div><h2>Before you post</h2><ul class="chk" style="margin-top:22px"><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 90 seconds, 9:16 or 16:9</li><li class="oo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>7842946957 on screen when the footage says “Call this number”</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Posted on Instagram from a public account</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> tagged on Instagram</li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4b6039"/><path d="M9.500 16.500l4.500 4.500 8.500-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a> added as an Instagram collaborator</li></ul></div>
   <div class="sheet cap"><h3>How to add us as a collaborator</h3><ol><li>Before you share the reel on Instagram, tap <b>Tag people</b>.</li><li>Tap <b>Invite collaborators</b>.</li><li>Search for <b><a class="ig" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">@project.taraa</a></b> and select it.</li></ol><a class="btn lt igb" href="https://www.instagram.com/project.taraa/" target="_blank" rel="noopener noreferrer">Open @project.taraa on Instagram</a></div></section>
 
 <section id="rules"><h2>Rules</h2><details class="sheet" open><summary>Full rules</summary><ul class="rules">
@@ -198,6 +201,9 @@ const status=()=>fetch(api).then(r=>r.json()).then(s=>{
 }).catch(()=>{});
 status();
 const OPEN=Date.parse('2026-12-22T00:00:00+05:30');if(now()<OPEN&&OPEN-now()<864e5*3)setTimeout(status,OPEN-now()+1500);
+/* copy the number */
+$('cp').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText('7842946957')}catch(_){ok=false;const r=document.createRange();r.selectNodeContents(document.querySelector('.num strong'));const g=getSelection();g.removeAllRanges();g.addRange(r)}
+  $('cp').textContent=ok?'Copied':'Number selected';setTimeout(()=>{$('cp').textContent='Copy number'},2000)});
 $('dl').addEventListener('click',()=>send('challenge_footage','footage'));
 document.querySelectorAll('[data-pdf]').forEach(a=>a.addEventListener('click',()=>send('challenge_footage','brief')));
 })();

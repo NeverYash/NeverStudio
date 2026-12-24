@@ -83,7 +83,7 @@ const pl=(k,one,many)=>k.toLocaleString('en-IN')+' '+(k===1?one:many),fmt=k=>(k|
 const dayName=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
 const SRC={direct:'Direct or unknown',instagram:'Instagram',youtube:'YouTube',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',linkedin:'LinkedIn',x:'X'};
 const SEC={why:'Tired of tutorials',for:"Who it's for",curriculum:'Curriculum',results:'Student results',mentors:'Instructors',experience:'Experience',enroll:'Prices',faq:'FAQ',apply:'Final call to join',resources:'Free resources'};
-const ACT={join_now_click:'Tapped Join Now',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',callback_request:'Asked for a call back',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus',resource_open:'Opened free files'};
+const ACT={join_now_click:'Tapped Join Now',order_open:'Opened the order step',coupon_applied:'Used a discount code',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',callback_request:'Asked for a call back',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus',resource_open:'Opened free files'};
 const plan=s=>s==='pro'?'Pro':s==='master'?'Master':s;
 function bars(box,rows,max,empty){box.replaceChildren();if(!rows.some(r=>r[1])){box.append(el('p','note',empty||'Nothing yet'));return}
   max=max||Math.max(...rows.map(r=>r[1]));
@@ -102,7 +102,7 @@ function draw(D){const T=D.total,P=D.people,v=P.page_view,s=P.pricing_view,c=P.b
   bars($('funnel'),[['Visited the page',v],['Saw the prices',s,pc(s)],['Clicked a payment button',c,pc(c)]],v||1);
   cols($('cv'),D.daily,'visits','visit','visits');cols($('cp'),D.daily,'pay','click','clicks');
   bars($('plans'),[['Pro',T['l|begin_checkout|pro']||0],['Master',T['l|begin_checkout|master']||0]],0,'No payment clicks yet');
-  bars($('acts'),['video_play_tap','join_now_click','syllabus_open','whatsapp_click','book_call_click','callback_request','resource_open'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
+  bars($('acts'),['video_play_tap','join_now_click','order_open','coupon_applied','syllabus_open','whatsapp_click','book_call_click','callback_request','resource_open'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
   table($('src'),split(T,'s'),SRC);table($('dev'),split(T,'d'),{phone:'Phone',tablet:'Tablet',computer:'Computer'});
   bars($('depth'),Object.keys(SEC).map(k=>[SEC[k],T['l|section_view|'+k]||0]));
   {const X=D.exits||{},OUTL={top:'Top of the page (left before scrolling)',pay:'Went to pay (Razorpay)',whatsapp:'Went to WhatsApp',call:'Went to book a call',resource:'Opened a free resource'};

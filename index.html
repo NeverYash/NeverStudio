@@ -935,8 +935,8 @@ body{padding-top:38px}
   #top h1 .l2 .tstar,.facts li.dk b svg,.pt::after,.pt em,.s2a i{animation:none}.curve .runner{display:none}
 }
 
-.pk>a.btn[data-plan]{position:relative;z-index:2;display:flex;justify-content:center;width:auto;margin:4px 20px 20px}
-@media (min-width:900px){.pk>a.btn[data-plan]{margin:auto 30px 30px}.pk{display:flex;flex-direction:column}}
+.pk>a.btn[data-order]{position:relative;z-index:2;display:flex;justify-content:center;width:auto;margin:4px 20px 20px}
+@media (min-width:900px){.pk>a.btn[data-order]{margin:auto 30px 30px}.pk{display:flex;flex-direction:column}}
 /* ---------- v18: VSL +10%, aligned; richer fact tiles ---------- */
 @media (max-width:899px){#top .vsl{width:min(86%,594px)}}
 @media (min-width:900px){#top .vsl{width:min(100%,596px);rotate:0deg;justify-self:end;align-self:center}}
@@ -1262,7 +1262,7 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
   .pk.md>.pk-wrap{grid-column:2;grid-row:1/-1;align-self:center;grid-template-rows:auto}
   .pk.md>.pk-head{padding-bottom:24px}
   .pk.md .pk-for{min-height:0}
-  .pk.md>a.btn[data-plan]{margin:0 30px 12px}
+  .pk.md>a.btn[data-order]{margin:0 30px 12px}
   .pk.md>.pask{margin:0 30px 6px}
   .pk.md>.pemi{margin:0 30px}
   .pk.md>.pnote{margin:0 30px 22px}
@@ -1356,6 +1356,28 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 .win .bt,.ins-no,.bt2,.vpl-t{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:rgba(20,26,19,.72)}
 .win.pc .po .bt{background:none}
 @media (max-width:899px){.sparks svg{animation:none;opacity:.4}.sparks svg:nth-child(n+4){display:none}}
+/* ---------- v59: order step with discount code, before Razorpay ---------- */
+.pk .poff{position:relative;z-index:2;margin:0 20px 14px;padding:11px 14px;border:1.5px dashed var(--b700);border-radius:12px;text-align:center;font-size:15px;line-height:1.35;color:var(--b900)}
+.poff b{font-weight:700;letter-spacing:.04em}
+@media (min-width:900px){.pk.md{grid-template-rows:auto auto auto auto auto 1fr}.pk.md>.poff{margin:0 30px 14px}}
+.ord{width:min(460px,100%);max-width:none;max-height:92dvh;margin:auto;padding:26px 24px 22px;border:0;border-radius:24px;overflow-y:auto;overscroll-behavior:contain;background:#faf8f1;color:var(--b900);box-shadow:0 30px 70px -20px rgba(20,26,19,.6)}
+.ord::backdrop{background:rgba(20,26,19,.62)}
+.ord-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ord h2{font:400 36px/1.02 var(--serif);letter-spacing:-.01em}.ord-h p{margin-top:6px;font-size:15px;line-height:1.4;color:var(--b800)}
+.ord-x{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;border:0;border-radius:50%;background:none;color:inherit;font:400 28px/1 var(--sans,inherit);cursor:pointer}
+.ord form{margin-top:20px}.ord label{display:block;margin-bottom:6px;font-size:15px;font-weight:600}
+.ord-f{display:flex;gap:8px}
+.ord input{flex:1;min-width:0;min-height:52px;padding:0 14px;border:1.5px solid #8b9c83;border-radius:12px;background:#fff;color:var(--b900);font-family:inherit;font-size:17px;font-weight:600;text-transform:uppercase}
+.ord input::placeholder{color:#6b7768;font-weight:400;text-transform:none}.ord input:focus-visible{outline:3px solid #7fa070;outline-offset:1px}.ord input[aria-invalid=true]{border-color:#a32d1d}
+.ord-f button{min-width:88px;padding:0 16px;border:1.5px solid var(--b700);border-radius:12px;background:none;color:var(--b900);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}.ord-f button:disabled{opacity:.6}
+.ord-m{min-height:22px;margin-top:8px;font-size:15px;line-height:1.45;color:var(--b800)}.ord-m.ok{color:#3d6b2e;font-weight:600}.ord-m.no{color:#a32d1d}
+.ord dl{margin:14px 0 18px;border-top:1px solid rgba(44,61,42,.18)}
+.ord dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;font-size:16px}.ord dl div[hidden]{display:none}
+.ord dd{font-variant-numeric:tabular-nums}.ord .off{color:#3d6b2e;font-weight:600}
+.ord .tot{border-top:1px solid rgba(44,61,42,.18);font-weight:600}.ord .tot dd{font:400 36px/1 var(--serif)}
+.ord .btn{display:flex;justify-content:center;min-height:56px;font-size:17px}
+.ord-n{margin-top:12px;text-align:center;font-size:14px;line-height:1.45;color:var(--b800)}
+@media (max-width:599px){.ord{width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1534,7 +1556,7 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
         <article class="pk md open"><i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
           <button class="pk-head" type="button" aria-expanded="true" aria-controls="pkb1"><span class="pk-name">Pro<i aria-hidden="true">✦✦</i></span><span class="pk-price" aria-label="Was ₹14,999, now ₹7,999" data-full-label="₹14,999" data-full-html="&lt;span class=&quot;now&quot; aria-hidden=&quot;true&quot;&gt;&lt;small&gt;₹&lt;/small&gt;14,999&lt;/span&gt;"><s class="was" aria-hidden="true">₹14,999</s><span class="now" aria-hidden="true"><small>₹</small>7,999</span></span><span class="pk-deal"><span class="pk-emi">or <b data-full="₹7,500/month">₹4,000/month</b> for 2 months</span><span class="pk-end" data-founding>Early bird price extended till 24 Dec</span></span><span class="pk-for">The live program: two classes a week, dedicated mentors and help getting placed.</span><span class="pk-more">What’s included</span></button>
           <div class="pk-wrap"><div class="pk-body" id="pkb1"><ul><li>Design, Premiere Pro &amp; After Effects</li><li>Two live classes a week</li><li>Dedicated mentors</li><li>Personal feedback on your edits</li><li>Placement support<span class="sub">Portfolio review, mock client briefs, interview prep and intros to studios. It’s support, not a job guarantee.</span></li><li>Content creation</li><li>AI tools that cut your editing time in half</li><li>Free Premiere Pro and After Effects subscriptions</li><li>Community</li><li>Assets worth ₹5,000</li></ul></div></div>
-          <a class="btn" data-plan="pro" href="https://rzp.io/rzp/pro-projecttara" target="_blank" rel="noopener">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="pask" href="https://wa.me/917842946957?text=Hi%2C%20I%20have%20a%20question%20about%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>Ask us on WhatsApp</a><p class="pemi"><a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20request%20EMI%20for%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer">Request for EMI on WhatsApp</a></p><p class="pnote">Full refund if we cancel the batch · <a href="#faq">Refund terms</a></p>
+          <p class="poff">Use code <b>NEWYEAR</b> and get ₹1,500 off</p><a class="btn" data-order href="https://rzp.io/rzp/pro-projecttara" target="_blank" rel="noopener" aria-haspopup="dialog">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="pask" href="https://wa.me/917842946957?text=Hi%2C%20I%20have%20a%20question%20about%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>Ask us on WhatsApp</a><p class="pemi"><a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20request%20EMI%20for%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer">Request for EMI on WhatsApp</a></p><p class="pnote">Full refund if we cancel the batch · <a href="#faq">Refund terms</a></p>
         </article>
       </div>
       <dl class="qa"><div><dt>Do I get a certificate?</dt><dd><b>Yes,</b> when you complete the program.</dd></div><div><dt>Online or offline?</dt><dd><b>Fully online.</b> Live on Mon &amp; Thu, 7:30 to 9 PM. Every class is recorded.</dd></div></dl>
@@ -1801,7 +1823,7 @@ const PRICE=window.TARA_FULL?{pro:14999}:{pro:7999};
 const where=el=>{if(el.classList.contains('stick'))return 'sticky_bar';if(el.classList.contains('tcall'))return 'top_bar';if(el.classList.contains('urg'))return 'top_ticker';if(el.id==='finalbtn')return 'final_cta';const s=el.closest('section,header,footer,[id]');return s&&s.id?s.id:(s?s.tagName.toLowerCase():'page')};
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',loc=where(a);
   if(a.dataset.res)track('resource_open',{location:a.dataset.res},'ResourceOpen');
-  else if(a.dataset.plan){const pl=a.dataset.plan,v=PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}
+  else if(a.dataset.plan){const pl=a.dataset.plan,v=+a.dataset.value||PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}
   else if(h==='#enroll')track('join_now_click',{location:loc},'JoinNowClick');
   else if(h.includes('calendly.com'))track('book_call_click',{location:loc},'Schedule',true);
   else if(h.includes('wa.me'))track('whatsapp_click',{location:loc},'Contact',true);
@@ -1844,6 +1866,44 @@ vids.forEach((v,i)=>{const b=v.nextElementSibling;let started=false;
 const seen=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));wa.classList.toggle('away',seen.size>0)},{rootMargin:'-86% 0px 0px 0px'});
 document.querySelectorAll('a.btn:not(.stick),a.seats,button.btn').forEach(el=>io.observe(el));})();
+</script>
+<dialog class="ord" id="order" aria-labelledby="ord-t">
+  <div class="ord-h"><div><h2 id="ord-t">Your order</h2><p>Project Tara Pro. Batch starts 31 Dec 2026.</p></div><button class="ord-x" type="button" aria-label="Close">×</button></div>
+  <form novalidate><label for="ord-c">Discount code</label><div class="ord-f"><input id="ord-c" name="code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" aria-describedby="ord-m"><button type="submit">Apply</button></div><p class="ord-m" id="ord-m" role="status">Use NEWYEAR to get ₹1,500 off.</p></form>
+  <dl><div><dt>Course fee</dt><dd data-o="price"></dd></div><div class="off" data-o="offrow" hidden><dt data-o="code"></dt><dd data-o="off"></dd></div><div class="tot"><dt>Total</dt><dd data-o="total"></dd></div></dl>
+  <a class="btn" data-plan="pro" data-o="pay" href="https://rzp.io/rzp/pro-projecttara" target="_blank" rel="noopener"></a>
+  <p class="ord-n" data-o="note"></p>
+</dialog>
+<script>
+/* Order step: checks the discount code on our server, then sends people to the matching Razorpay page */
+(()=>{const d=document.getElementById('order'),open=document.querySelector('[data-order]');if(!d||!open||!d.showModal)return; /* very old browsers go straight to Razorpay */
+const o=k=>d.querySelector('[data-o='+k+']'),f=d.querySelector('form'),inp=f.code,btn=f.querySelector('button'),msg=d.querySelector('.ord-m'),pay=o('pay');
+const rs=n=>'₹'+n.toLocaleString('en-IN'),PLAIN=pay.href,HINT=msg.textContent,BASE=window.TARA_FULL?14999:7999;let turn=0;
+const say=(t,c)=>{msg.textContent=t;msg.className='ord-m'+(c?' '+c:'');inp.setAttribute('aria-invalid',String(c==='no'))};
+const show=r=>{const t=r?r.total:BASE;o('price').textContent=rs(r?r.price:BASE);o('offrow').hidden=!r;
+  if(r){o('code').textContent='Code '+r.code;o('off').textContent='−'+rs(r.off)}
+  o('total').textContent=rs(t);pay.dataset.value=t;
+  const wa=r&&!r.url; /* the discounted link is not set up: never send them to the full price */
+  pay.href=wa?'https://wa.me/917842946957?text='+encodeURIComponent('Hi, I want to join Project Tara Pro with code '+r.code+' for '+rs(t)+'. Please send me the payment link.'):r?r.url:PLAIN;
+  if(wa)delete pay.dataset.plan;else pay.dataset.plan='pro';
+  pay.textContent=wa?'Get payment link on WhatsApp':'Pay Now '+rs(t);
+  o('note').textContent=wa?'We’ll send your '+rs(t)+' payment link on WhatsApp.':'You’ll pay on Razorpay, our secure payment page.'};
+const reset=()=>{turn++;btn.disabled=false;btn.textContent='Apply';show(null);say(HINT)};
+show(null);
+open.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();d.showModal();document.documentElement.style.overflow='hidden';d.querySelector('.ord-x').blur();window.track&&track('order_open',{})});
+d.addEventListener('close',()=>{document.documentElement.style.overflow='';open.focus({preventScroll:true})});
+d.querySelector('.ord-x').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+inp.addEventListener('input',reset); /* a changed code must be applied again */
+f.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;const code=inp.value.trim();show(null);
+  if(!code){say('Enter your code first.','no');inp.focus();return}
+  const me=++turn;btn.disabled=true;btn.textContent='Checking';say('Checking your code…');let r,j;
+  try{r=await fetch('/api/coupon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,full:!!window.TARA_FULL}),signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(12000):undefined});j=await r.json()}catch(_){}
+  if(me!==turn)return;btn.disabled=false;btn.textContent='Apply';
+  if(r&&r.ok&&j&&j.total){show(j);say('Code applied. You save '+rs(j.off)+'.','ok');inp.blur();window.track&&track('coupon_applied',{location:j.code})}
+  else if(r&&r.status===404&&j&&j.error==='code'){say('That code isn’t valid. Check the spelling and try again.','no');inp.focus()}
+  else say(r&&r.status===429?'Too many tries. Please wait a few minutes.':'We couldn’t check the code. Please try again.','no')});
+})();
 </script>
 </body>
 

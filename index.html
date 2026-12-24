@@ -907,7 +907,7 @@ body{padding-top:38px}
 .seat2{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-top:16px;padding:11px 18px;border-radius:999px;background:radial-gradient(120% 160% at 0 0,#3d5539,var(--b900) 65%);color:var(--b100);font-size:13.5px;font-weight:500}
 .s2a{display:flex;align-items:center;gap:8px;font:italic 400 20px/1 var(--serif);color:var(--b50)}
 .s2a b{font:400 30px/.8 var(--serif);font-style:normal;color:#d9efbf}
-.s2a i{width:7px;height:7px;border-radius:50%;background:#7fc463;animation:ping 1.8s ease-out infinite}
+.s2a>i{width:7px;height:7px;border-radius:50%;background:#7fc463;animation:ping 1.8s ease-out infinite}
 .s2b b{font-weight:700;color:#d9efbf;font-variant-numeric:tabular-nums}
 .seat2+.pks{margin-top:22px}
 @media (max-width:899px){.seat2+.pks .pk:first-child{margin-top:0}}
@@ -1319,6 +1319,15 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 @media (min-width:900px){.cbk{max-width:940px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px;padding:34px 36px 20px}.cbk-t{align-self:center}.cbk-or{grid-column:1/-1}}
 .btn.stick.scall{background:#4b6a3f;color:#fff}.btn.stick.scall:hover{background:var(--b700)}
 .stick .cal{width:17px;height:17px}
+/* ---------- v56: seats progress bar ---------- */
+.sbar{display:block;height:9px;border-radius:99px;background:rgba(207,217,201,.24);overflow:hidden}
+.sbar i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fbf74,#d9efbf);animation:none}
+.sv2 .sv-bar{display:block;padding:0 18px 13px}
+.sv2 .sv-cap{display:flex;justify-content:space-between;gap:12px;margin-top:7px;font-size:13px;line-height:1.2;font-weight:500;color:var(--b200)}
+.seat2.sv2b{z-index:3} /* above the price card glow */
+.sv2b .s2a{flex:1 1 auto;flex-wrap:wrap;max-width:420px}
+.sv2b .s2a .sbar{flex:0 0 100%;margin-top:4px}
+@media (max-width:420px){.sv2b .s2a{max-width:none}}
 </style>
 </head>
 <body>
@@ -1373,7 +1382,7 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
         </figure>
         <div class="cta">
             <div class="btns"><a class="btn alt callhl" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Talk to Yash<small>Free 15-min call</small></span> <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt join1" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-            <a class="seats sv2" href="#enroll"><span class="sv-top"><b data-seats>29</b><span class="sv-lbl"><strong>seats left</strong><small>in Batch 02</small></span><em><i aria-hidden="true"></i>Starts<br>31 Dec 2026</em></span><span class="hook">Walk into 2027 as an editor.<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+            <a class="seats sv2" href="#enroll"><span class="sv-top"><b data-seats>19</b><span class="sv-lbl"><strong>out of <span data-seats-total>29</span></strong><small>seats left</small></span><em><i aria-hidden="true"></i>Starts<br>31 Dec 2026</em></span><span class="sv-bar"><span class="sbar" aria-hidden="true"><i data-seatbar style="width:34.5%"></i></span><span class="sv-cap"><span><span data-seats-taken>10</span> seats taken</span><span>Batch 02</span></span></span><span class="hook">Walk into 2027 as an editor.<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
           
         </div>
           <div class="proof"><div class="cos"><span>Our instructors have worked with</span><div class="cosv"><ul><li><img src="assets/logos/razorpay.svg" alt="Razorpay" width="190" height="40"></li><li class="pw"><img src="assets/logos/physicswallah.svg" alt="" width="40" height="40"><b>Physics Wallah</b></li><li class="ko"><img src="assets/logos/kotak.svg" alt="Kotak Mahindra Bank" width="148" height="40"></li><li class="ca"><img src="assets/logos/care-hospitals.svg" alt="CARE Hospitals" width="80" height="60"></li><li class="rw"><img src="assets/logos/runway.svg" alt="Runway" width="180" height="40"></li><li class="dk"><img src="assets/logos/nxtwave.svg" alt="NxtWave" width="100" height="40"></li><li class="dk"><img src="assets/logos/edit-lobby.png" alt="Edit Lobby" width="128" height="55"></li><li class="bt"><img src="assets/logos/big-tv.png" alt="Big TV" width="40" height="40"></li></ul><ul aria-hidden="true"><li><img src="assets/logos/razorpay.svg" alt="" width="190" height="40"></li><li class="pw"><img src="assets/logos/physicswallah.svg" alt="" width="40" height="40"><b>Physics Wallah</b></li><li class="ko"><img src="assets/logos/kotak.svg" alt="" width="148" height="40"></li><li class="ca"><img src="assets/logos/care-hospitals.svg" alt="" width="80" height="60"></li><li class="rw"><img src="assets/logos/runway.svg" alt="" width="180" height="40"></li><li class="dk"><img src="assets/logos/nxtwave.svg" alt="" width="100" height="40"></li><li class="dk"><img src="assets/logos/edit-lobby.png" alt="" width="128" height="55"></li><li class="bt"><img src="assets/logos/big-tv.png" alt="" width="40" height="40"></li></ul></div></div>
@@ -1487,7 +1496,7 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
     <section class="sheet tint" id="enroll" aria-labelledby="ph">
       <div class="meta"><div>Project Tara / Pricing &amp; enrollment</div><div>07</div></div>
       <div class="shead"><h2 id="ph">Join Project <em>Tara.</em></h2><p class="lede">One plan with live classes, mentors, software and placement support.</p></div>
-      <div class="seat2 sv2b"><span class="s2a"><i aria-hidden="true"></i><b data-seats>29</b> seats left</span><span class="s2r"><span class="s2b">Batch starts in <b data-cd>—</b></span><span class="s2c" data-founding><span>Early bird extended on demand till <b>24 Dec</b></span></span></span></div>
+      <div class="seat2 sv2b"><span class="s2a"><i aria-hidden="true"></i><b data-seats>19</b><span>out of <span data-seats-total>29</span> seats left</span><span class="sbar" aria-hidden="true"><i data-seatbar style="width:34.5%"></i></span></span><span class="s2r"><span class="s2b">Batch starts in <b data-cd>—</b></span><span class="s2c" data-founding><span>Early bird extended on demand till <b>24 Dec</b></span></span></span></div>
       <div class="pks tiers">
         <article class="pk md open"><i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
           <button class="pk-head" type="button" aria-expanded="true" aria-controls="pkb1"><span class="pk-name">Pro<i aria-hidden="true">✦✦</i></span><span class="pk-price" aria-label="Was ₹14,999, now ₹7,999" data-full-label="₹14,999" data-full-html="&lt;span class=&quot;now&quot; aria-hidden=&quot;true&quot;&gt;&lt;small&gt;₹&lt;/small&gt;14,999&lt;/span&gt;"><s class="was" aria-hidden="true">₹14,999</s><span class="now" aria-hidden="true"><small>₹</small>7,999</span></span><span class="pk-deal"><span class="pk-emi">or <b data-full="₹7,500/month">₹4,000/month</b> for 2 months</span><span class="pk-end" data-founding>Early bird price extended till 24 Dec</span></span><span class="pk-for">The live program: two classes a week, dedicated mentors and help getting placed.</span><span class="pk-more">What’s included</span></button>
@@ -1684,8 +1693,10 @@ document.addEventListener('click',function(e){
 </script>
 <script>
 (()=>{
-  const SEATS=29, START=new Date('2026-12-31T00:00:00+05:30').getTime();
-  document.querySelectorAll('[data-seats]').forEach(e=>e.textContent=SEATS);
+  /* seats: change LEFT when someone joins; the text and both bars follow */
+  const LEFT=19, TOTAL=29, START=new Date('2026-12-31T00:00:00+05:30').getTime();
+  for(const [k,v] of [['seats',LEFT],['seats-total',TOTAL],['seats-taken',TOTAL-LEFT]])document.querySelectorAll('[data-'+k+']').forEach(e=>e.textContent=v);
+  document.querySelectorAll('[data-seatbar]').forEach(e=>e.style.width=(TOTAL-LEFT)/TOTAL*100+'%');
   const q=a=>document.querySelectorAll(a),p=n=>String(n).padStart(2,'0');
   const cds=q('[data-cd]'),D=q('[data-d]'),H=q('[data-h]'),M=q('[data-m]'),S=q('[data-s]');
   function tick(){

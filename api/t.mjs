@@ -1,13 +1,13 @@
 // Receives one event from the landing page. No names, no IP addresses are stored.
 import { pipe, ready, PRE, day, clientIp, send } from './_store.mjs';
 
-const EVENTS = new Set(['page_view', 'section_view', 'pricing_view', 'join_now_click', 'begin_checkout', 'book_call_click',
+const EVENTS = new Set(['page_view', 'section_view', 'pricing_view', 'join_now_click', 'begin_checkout', 'book_call_click', 'callback_request',
   'whatsapp_click', 'contact_click', 'video_play_tap', 'video_progress', 'video_complete', 'testimonial_play', 'syllabus_open', 'faq_open', 'resource_open',
   'challenge_view', 'challenge_register', 'challenge_footage', 'page_exit']);
-const PEOPLE = new Set(['page_view', 'pricing_view', 'join_now_click', 'begin_checkout', 'book_call_click', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open',
+const PEOPLE = new Set(['page_view', 'pricing_view', 'join_now_click', 'begin_checkout', 'book_call_click', 'callback_request', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open',
   'challenge_view', 'challenge_register', 'challenge_footage']);
 const SPLIT = new Set(['page_view', 'pricing_view', 'begin_checkout']);
-const FEED = new Set(['join_now_click', 'begin_checkout', 'book_call_click', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open']);
+const FEED = new Set(['join_now_click', 'begin_checkout', 'book_call_click', 'callback_request', 'whatsapp_click', 'video_play_tap', 'syllabus_open', 'resource_open']);
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp\/|curl|python/i;
 
 const hits = new Map();

@@ -1289,6 +1289,36 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 .ftx em{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-style:normal;font-size:15px;font-weight:600;color:#d9efbf}.ftx em svg{width:14px;height:14px}
 @media (hover:hover){.fold:hover .fpic>:nth-child(2){transform:translate(-36px,-7px) rotate(-11deg)}.fold:hover .fpic>:nth-child(3){transform:translateY(-14px)}.fold:hover .fpic>:nth-child(4){transform:translate(36px,-7px) rotate(11deg)}}
 @media (max-width:760px){.fold{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 14px 16px;border-radius:20px}.fpic{width:112px;height:94px}.ftx{display:flex;flex-direction:column;flex:1}.ftx b{font-size:23px}.ftx em{margin-top:auto;padding-top:10px}}
+/* ---------- v55: call first: hero button, call-back form, sticky call button ---------- */
+#top .cta .btns .callhl span{display:grid;line-height:1.15;text-align:left}
+#top .cta .btns .callhl small{font-size:12.5px;font-weight:500}
+@media (max-width:899px){
+  #top h1{font-size:clamp(62px,21vw,130px)}
+  #top .top .cta{display:contents}
+  #top .top .cta .btns{order:1;max-width:520px;margin-inline:auto;flex-direction:column;gap:10px}
+  #top .cta .btns .btn{flex:none;width:100%}
+  #top .cta .btns .callhl{min-height:60px;font-size:18px}
+  #top .cta .btns .join1{min-height:48px}
+  #top .top .vsl{order:2}
+  #top .top .seats{order:3;max-width:520px;margin-inline:auto}
+  #top .top>.proof{order:4}
+}
+@media (max-width:640px){#top .vsl{width:82%}}
+.cbk{position:relative;z-index:2;display:grid;gap:18px;max-width:560px;margin:22px auto 0;padding:26px 20px 16px;border-radius:20px;background:var(--b50);box-shadow:0 0 0 1.5px var(--b300),0 22px 36px -30px rgba(20,26,19,.6);scroll-margin-top:70px}
+.cbk h3{font:400 clamp(32px,4vw,42px)/1.02 var(--serif);color:var(--b900)}.cbk-t p{margin-top:10px;font-size:16px;line-height:1.45;color:var(--b800);max-width:38ch}
+.cbk form{display:grid;gap:14px}.cbk form[hidden],.cbk-ok[hidden]{display:none}
+.cbk label{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--b900)}
+.cbk input{width:100%;min-height:52px;padding:0 16px;border:1.5px solid #8b9c83;border-radius:12px;background:#fff;color:var(--b900);font-family:inherit;font-size:17px;font-weight:500}
+.cbk input::placeholder{color:#6b7768}.cbk input:focus-visible{outline:3px solid #7fa070;outline-offset:1px}.cbk input[aria-invalid=true]{border-color:#a32d1d}
+.cbk .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0}
+.cbk .btn{justify-content:center;min-height:56px;border:0;font-family:inherit;font-size:17px;cursor:pointer}.cbk .btn:disabled{opacity:.6;cursor:default}
+.cbk-e{color:#a32d1d;font-size:15px;line-height:1.4}.cbk-e:empty{display:none}
+.cbk-n{font-size:13.5px;line-height:1.4;color:var(--b500)}.cbk a:not(.btn){color:var(--b700);font-weight:600;text-underline-offset:3px}
+.cbk-or{padding-top:10px;border-top:1px dashed var(--b300);font-size:15px;color:var(--b800)}.cbk-or a{display:inline-block;padding:8px 0}
+.cbk-t[hidden]{display:none}.cbk-ok{outline:0;grid-column:1/-1}.cbk-ok b{display:block;font:italic 400 36px/1.1 var(--serif);color:var(--b800)}.cbk-ok span{font-size:17px;color:var(--b900)}
+@media (min-width:900px){.cbk{max-width:940px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px;padding:34px 36px 20px}.cbk-t{align-self:center}.cbk-or{grid-column:1/-1}}
+.btn.stick.scall{background:#4b6a3f;color:#fff}.btn.stick.scall:hover{background:var(--b700)}
+.stick .cal{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -1342,7 +1372,7 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
           <figcaption><span>Watch this first</span><span>The Project Tara film</span></figcaption>
         </figure>
         <div class="cta">
-            <div class="btns"><a class="btn" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt callhl" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            <div class="btns"><a class="btn alt callhl" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Talk to Yash<small>Free 15-min call</small></span> <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn alt join1" href="#enroll">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
             <a class="seats sv2" href="#enroll"><span class="sv-top"><b data-seats>29</b><span class="sv-lbl"><strong>seats left</strong><small>in Batch 02</small></span><em><i aria-hidden="true"></i>Starts<br>31 Dec 2026</em></span><span class="hook">Walk into 2027 as an editor.<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
           
         </div>
@@ -1465,9 +1495,12 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
           <a class="btn" data-plan="pro" href="https://rzp.io/rzp/pro-projecttara" target="_blank" rel="noopener">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="pask" href="https://wa.me/917842946957?text=Hi%2C%20I%20have%20a%20question%20about%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>Ask us on WhatsApp</a><p class="pemi"><a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20request%20EMI%20for%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer">Request for EMI on WhatsApp</a></p><p class="pnote">Full refund if we cancel the batch · <a href="#faq">Refund terms</a></p>
         </article>
       </div>
+      <div class="cbk" id="callback"><div class="cbk-t"><h3>Want us to <em>call you?</em></h3><p>Leave your number. We’ll call or WhatsApp you, answer your questions and tell you honestly if it fits.</p></div>
+        <form novalidate><label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label><label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit number" required></label><input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Call me back</button><p class="cbk-e" role="alert"></p><p class="cbk-n">We use this only to talk to you about Project Tara. <a href="/privacy">Privacy policy</a></p></form>
+        <div class="cbk-ok" tabindex="-1" hidden><b>Got it.</b><span>We’ll call or WhatsApp you soon.</span></div>
+        <p class="cbk-or">Rather pick a time yourself? <a href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a free 15-min call</a></p></div>
       <div class="afterpay"><b>After you pay, the same day you get:</b><ol><li><i aria-hidden="true">1</i>Your WhatsApp batch group</li><li><i aria-hidden="true">2</i>Onboarding call details</li><li><i aria-hidden="true">3</i>Software setup guide</li></ol></div>
       <p class="pmeta"><span><b>Format</b> Online, live</span><span><b>Duration</b> 3 months</span><span><b>Next batch</b> starts 31 Dec 2026</span></p>
-      <div class="ask"><div><b>Not sure if it’s right for you?</b><span>Tell us where you are. We’ll tell you honestly if it fits.</span></div><a class="btn" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </section>
 
     <!-- ============ 08 : FAQ ============ -->
@@ -1576,7 +1609,8 @@ document.addEventListener('click',function(e){
   RM.addEventListener('change',()=>{if(RM.matches){stop();hangs.forEach(h=>h.el.style.transform='')}else start()});
 })();
 </script>
-<a class="btn stick" href="#enroll"><b data-full="₹14,999">₹7,999</b><i aria-hidden="true">·</i>Join Batch 02 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn stick scall" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Talk to Yash, free</a>
+<a class="btn stick sjoin" href="#enroll"><b data-full="₹14,999">₹7,999</b><i aria-hidden="true">·</i>Join Batch 02 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <script>
 (()=>{
   document.documentElement.classList.add('js');
@@ -1614,9 +1648,24 @@ document.addEventListener('click',function(e){
   document.querySelectorAll('.xp li').forEach(li=>io.observe(li));
 
   /* sticky apply */
-  const stick=document.querySelector('.stick'),seen=new Set();
-  const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));stick.classList.toggle('show',seen.size===0)});
-  document.querySelectorAll('#top .cta,#enroll .tiers,#apply .cta,#resources,footer').forEach(el=>so.observe(el));
+  /* before the price section it offers a call, after it the price */
+  const scall=document.querySelector('.scall'),sjoin=document.querySelector('.sjoin'),enr=document.getElementById('enroll'),seen=new Set();
+  const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
+    const past=enr.getBoundingClientRect().top<innerHeight*.5,on=seen.size===0;scall.classList.toggle('show',on&&!past);sjoin.classList.toggle('show',on&&past)});
+  document.querySelectorAll('#top .btns,#enroll,#apply .cta,#resources,footer').forEach(el=>so.observe(el));
+
+  /* call-back form */
+  {const box=document.getElementById('callback'),f=box.querySelector('form'),err=box.querySelector('.cbk-e'),btn=f.querySelector('button'),ok=box.querySelector('.cbk-ok');
+   const MSG={name:'Please enter your name.',phone:'Please enter a 10-digit Indian mobile number.'};
+   const fail=k=>{for(const n of ['name','phone'])f.elements[n].setAttribute('aria-invalid',k.includes(n));err.textContent=k.map(n=>MSG[n]).join(' ');if(k.length)f.elements[k[0]].focus()};
+   f.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;
+     const name=f.elements.name.value.trim(),phone=f.elements.phone.value.replace(/\D/g,'').replace(/^(0|91)(?=\d{10}$)/,''),bad=[];
+     if(name.length<2)bad.push('name');if(!/^[6-9]\d{9}$/.test(phone))bad.push('phone');fail(bad);if(bad.length)return;
+     btn.disabled=true;btn.textContent='Sending…';let r;
+     try{r=await fetch('/api/callback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,website:f.elements.website.value})})}catch(x){}
+     btn.disabled=false;btn.textContent='Call me back';
+     if(r&&r.ok){f.hidden=box.querySelector('.cbk-t').hidden=true;ok.hidden=false;ok.focus();if(window.track)track('callback_request',{location:'enroll'},'Lead',true)}
+     else err.textContent='That didn’t go through. Please try again, or message us on WhatsApp.'})}
 
   /* plan accordion (phones) */
   const pkl=[...document.querySelectorAll('.pk')];

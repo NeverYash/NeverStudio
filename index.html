@@ -1933,7 +1933,8 @@ if(n&&!shown&&!window.TARA_FULL){
   n.addEventListener('click',e=>{if(e.target===n){const r=n.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)n.close()}});
   n.querySelectorAll('.pop-x,.pop-n').forEach(b=>b.addEventListener('click',()=>n.close()));
   n.querySelector('.btn').addEventListener('click',()=>{ready=true;n.close();document.documentElement.style.overflow='';
-    document.querySelector('.poff').innerHTML='Your code <b>NEWYEAR</b> is ready. Tap Join Now for ₹1,500 off';
+    document.querySelector('.poff').innerHTML='You pay <b>₹6,499</b> with <b>NEWYEAR</b>';
+    document.querySelector('.pk-end').textContent='₹6,499 with your code, till 31 Dec';
     document.querySelector('.pk.md').scrollIntoView({behavior:'instant',block:'start'});window.track&&track('join_now_click',{location:'popup'},'JoinNowClick')})}
 })();
 </script>

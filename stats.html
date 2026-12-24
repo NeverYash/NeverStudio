@@ -39,7 +39,8 @@ th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywh
 .ax{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;margin-top:6px}
 .tip{min-height:22px;color:var(--mute);font-size:13.5px;margin-top:8px}
 .feed{list-style:none;margin:12px 0 0;padding:0}.feed li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--soft)}.feed span:last-child{color:var(--mute);font-size:13.5px;text-align:right;flex:none}
-.login{max-width:360px;margin:14vh auto 0}.login form{display:grid;gap:12px;margin-top:18px}
+.feed .ld{flex-wrap:wrap;align-items:center}.ld b,.ld small{display:block}.ld small{color:var(--mute);font-size:14px}.feed .lda{display:flex;gap:18px;align-items:center;font-size:15px}.lda a{color:var(--ink);font-weight:600;padding:8px 0}
+#calls{margin-top:14px}.login{max-width:360px;margin:14vh auto 0}.login form{display:grid;gap:12px;margin-top:18px}
 .login input{width:100%;padding:12px 14px;border:1px solid #a9b8a1;border-radius:11px;background:#fff;font-size:16px}
 .go{border:0;background:var(--ink);color:#fff;border-radius:11px;padding:12px 16px;font-weight:600}
 .err{color:#a32d1d;margin:0;min-height:22px;font-size:14px}
@@ -58,6 +59,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywh
   <div class="top"><div><h1>Project Tara stats</h1><p class="note" id="when"></p></div>
     <div class="range" role="group" aria-label="Date range"><button data-n="1">Today</button><button data-n="7">7 days</button><button data-n="30">30 days</button><button data-n="90">90 days</button></div></div>
   <section class="card"><p class="lead" id="lead"></p><p class="note" id="sub"></p><div class="funnel" id="funnel"></div></section>
+  <section class="card" id="calls"><h2>People to call back</h2><p class="note">From the “Call me back” form. Newest first, kept for 90 days.</p><ul class="feed" id="leads"></ul></section>
   <div class="grid">
     <section class="card" id="cv"><h2>Visits per day</h2><p class="note">One person coming back later counts again</p></section>
     <section class="card" id="cp"><h2>Payment button clicks per day</h2><p class="note">Pro and Master together</p></section>
@@ -81,7 +83,7 @@ const pl=(k,one,many)=>k.toLocaleString('en-IN')+' '+(k===1?one:many),fmt=k=>(k|
 const dayName=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
 const SRC={direct:'Direct or unknown',instagram:'Instagram',youtube:'YouTube',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',linkedin:'LinkedIn',x:'X'};
 const SEC={for:"Who it's for",curriculum:'Curriculum',results:'Student results',mentors:'Instructors',experience:'Experience',enroll:'Prices',faq:'FAQ',apply:'Final call to join',resources:'Free resources'};
-const ACT={join_now_click:'Tapped Join Now',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus',resource_open:'Opened free files'};
+const ACT={join_now_click:'Tapped Join Now',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',callback_request:'Asked for a call back',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus',resource_open:'Opened free files'};
 const plan=s=>s==='pro'?'Pro':s==='master'?'Master':s;
 function bars(box,rows,max,empty){box.replaceChildren();if(!rows.some(r=>r[1])){box.append(el('p','note',empty||'Nothing yet'));return}
   max=max||Math.max(...rows.map(r=>r[1]));
@@ -100,7 +102,7 @@ function draw(D){const T=D.total,P=D.people,v=P.page_view,s=P.pricing_view,c=P.b
   bars($('funnel'),[['Visited the page',v],['Saw the prices',s,pc(s)],['Clicked a payment button',c,pc(c)]],v||1);
   cols($('cv'),D.daily,'visits','visit','visits');cols($('cp'),D.daily,'pay','click','clicks');
   bars($('plans'),[['Pro',T['l|begin_checkout|pro']||0],['Master',T['l|begin_checkout|master']||0]],0,'No payment clicks yet');
-  bars($('acts'),['video_play_tap','join_now_click','syllabus_open','whatsapp_click','book_call_click','resource_open'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
+  bars($('acts'),['video_play_tap','join_now_click','syllabus_open','whatsapp_click','book_call_click','callback_request','resource_open'].map(e=>[ACT[e],P[e],pc(P[e])]),v||1);
   table($('src'),split(T,'s'),SRC);table($('dev'),split(T,'d'),{phone:'Phone',tablet:'Tablet',computer:'Computer'});
   bars($('depth'),Object.keys(SEC).map(k=>[SEC[k],T['l|section_view|'+k]||0]));
   {const X=D.exits||{},OUTL={top:'Top of the page (left before scrolling)',pay:'Went to pay (Razorpay)',whatsapp:'Went to WhatsApp',call:'Went to book a call',resource:'Opened a free resource'};
@@ -108,6 +110,12 @@ function draw(D){const T=D.total,P=D.people,v=P.page_view,s=P.pricing_view,c=P.b
   bars($('video'),[['Played',T['e|video_play_tap']||0],...[25,50,75].map(p=>['Watched '+p+'%',T['l|video_progress|'+p]||0]),['Watched to the end',T['e|video_complete']||0]]);
   bars($('chal'),[['Visited the challenge page',P.challenge_view],['Registered',P.challenge_register],['Opened the footage',P.challenge_footage]],0,'No challenge visitors yet');
   bars($('faq'),labels(T,'faq_open').slice(0,9));
+  $('leads').replaceChildren();if(!(D.leads||[]).length)$('leads').append(el('li','note','No requests yet'));
+  for(const x of D.leads||[]){const li=el('li','ld'),who=el('span','');who.append(el('b','',x.name),el('small','','+91 '+x.phone+' · '+new Date(x.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})));
+    const go=el('span','lda'),c=el('a','','Call'),w=el('a','','WhatsApp'),d=el('button','link','Remove');c.href='tel:+91'+x.phone;w.href='https://wa.me/91'+x.phone;w.target='_blank';w.rel='noopener noreferrer';
+    d.onclick=async()=>{if(!confirm('Remove '+x.name+' from this list? This can’t be undone.'))return;d.disabled=true;let r;try{r=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+encodeURIComponent(localStorage.getItem(K)||'')},body:JSON.stringify({remove:x.phone})})}catch(e){}
+      if(r&&r.ok)load();else{d.disabled=false;d.textContent='Try again'}};
+    go.append(c,w,d);li.append(who,go);$('leads').append(li)}
   $('feed').replaceChildren();if(!D.feed.length)$('feed').append(el('li','note','Nothing yet'));
   for(const [t,e,l,sr,dv] of D.feed){const li=el('li');li.append(el('span','',(ACT[e]||e)+(e==='begin_checkout'?' for '+plan(l):e==='resource_open'?': '+(l==='sfx'?'sound effects':'raw footage'):'')),el('span','',[SRC[sr]||sr,dv,new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})].join(' · ')));$('feed').append(li)}
   $('when').textContent=(D.env==='production'?'Live site':'Test data ('+D.env+')')+' · updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});

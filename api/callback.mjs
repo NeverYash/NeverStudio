@@ -1,4 +1,5 @@
-// "Call me back" requests from the price section. Kept in the private store for 90 days and shown only on /stats.
+// "Call me back" requests from the price section. Kept in the private store for 90 days and shown on /stats.
+// If CALLBACK_ALERT_URL is set, a private Google script also adds a Sheet row and emails us. That link is never in this file.
 import { pipe, ready, PRE, clientIp, send } from './_store.mjs';
 
 const KEEP = 7776000; // 90 days, in seconds
@@ -9,6 +10,28 @@ function tooMany(ip) {
   const h = hits.get(ip);
   if (!h || now - h.t > 600000) { hits.set(ip, { t: now, n: 1 }); return false; }
   return ++h.n > 20;
+}
+
+// One alert per number per hour. A failed alert never loses the request: it is already saved.
+async function alertUs(name, phone) {
+  const url = process.env.CALLBACK_ALERT_URL;
+  if (!url) return;
+  const key = PRE + 'alerted:' + phone;
+  try {
+    const [fresh] = await pipe([['SET', key, '1', 'EX', 3600, 'NX']]);
+    if (!fresh) return;
+    try {
+      const r = await fetch(url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, test: process.env.VERCEL_ENV !== 'production' }), signal: AbortSignal.timeout(9000),
+      });
+      const out = JSON.parse(await r.text()); // a Google error page is HTML, so this throws
+      if (out.ok !== true) throw new Error('script');
+    } catch (e) {
+      console.error('callback alert failed', e.name);
+      await pipe([['DEL', key]]); // so asking again can alert again
+    }
+  } catch (e) { console.error('callback alert skipped', e.name); }
 }
 
 export default async function handler(req, res) {
@@ -40,6 +63,7 @@ export default async function handler(req, res) {
       ['ZREMRANGEBYSCORE', list, 0, now - KEEP * 1000],
       ['EXPIRE', list, KEEP],
     ]);
+    await alertUs(name, phone);
     send(res, 200, { ok: true });
   } catch (e) {
     console.error('callback failed', e.name); // never log the person's details

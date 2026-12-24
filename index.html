@@ -1317,8 +1317,6 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 .cbk-or{padding-top:10px;border-top:1px dashed var(--b300);font-size:15px;color:var(--b800)}.cbk-or a{display:inline-block;padding:8px 0}
 .cbk-t[hidden]{display:none}.cbk-ok{outline:0;grid-column:1/-1}.cbk-ok b{display:block;font:italic 400 36px/1.1 var(--serif);color:var(--b800)}.cbk-ok span{font-size:17px;color:var(--b900)}
 @media (min-width:900px){.cbk{max-width:940px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px;padding:34px 36px 20px}.cbk-t{align-self:center}.cbk-or{grid-column:1/-1}}
-.btn.stick.scall{background:#4b6a3f;color:#fff}.btn.stick.scall:hover{background:var(--b700)}
-.stick .cal{width:17px;height:17px}
 /* ---------- v56: seats progress bar ---------- */
 .sbar{display:block;height:9px;border-radius:99px;background:rgba(207,217,201,.24);overflow:hidden}
 .sbar i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fbf74,#d9efbf);animation:none}
@@ -1328,6 +1326,22 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 .sv2b .s2a{flex:1 1 auto;flex-wrap:wrap;max-width:420px}
 .sv2b .s2a .sbar{flex:0 0 100%;margin-top:4px}
 @media (max-width:420px){.sv2b .s2a{max-width:none}}
+/* ---------- v57: call button in the top bar, "tired of tutorials", quick answers by the price ---------- */
+.tcall{position:fixed;z-index:41;right:0;top:0;height:38px;display:flex;align-items:center;padding:0 max(8px,env(safe-area-inset-right)) 0 26px;background:linear-gradient(90deg,transparent,var(--b900) 22px);text-decoration:none}
+.tcall::after{content:"";position:absolute;inset:0 0 -8px 14px}
+.tcall span{display:flex;align-items:center;height:28px;padding:0 13px;border-radius:99px;background:#d9efbf;color:var(--b900);font-size:13.5px;font-weight:700;white-space:nowrap;transition:background .2s}
+.tcall:hover span{background:#fff}.tcall:focus-visible{outline:0}.tcall:focus-visible span{outline:2px solid #fff;outline-offset:2px}
+#why{padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(34px,5vw,64px)}
+.tired{position:relative;z-index:2;list-style:none;display:grid;margin-top:clamp(18px,2.6vw,34px)}
+.tired li{display:grid;gap:6px;padding:18px 0;border-top:1px solid rgba(60,75,55,.2)}
+.tired p{margin:0}.tb{display:flex;align-items:flex-start;gap:12px;font:400 clamp(25px,2.4vw,31px)/1.1 var(--serif);color:var(--b900)}
+.tb svg{flex:none;width:22px;height:22px;margin-top:3px;fill:none;stroke:#b0573f;stroke-width:2;stroke-linecap:round}
+.tg{padding-left:34px;font-size:16px;line-height:1.45;color:var(--b800)}.tg b{font-weight:600;color:var(--b700)}
+@media (min-width:900px){.tired li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:20px 0}.tg{padding-left:0;font-size:17px}}
+.qa{position:relative;z-index:2;display:grid;max-width:560px;margin:22px auto 0;padding:4px 20px;border-radius:18px;background:rgba(255,255,255,.65);box-shadow:0 0 0 1px #cfd9c9 inset}
+.qa div{padding:14px 0}.qa div+div{border-top:1px solid #cfd9c9}
+.qa dt{font-size:14px;color:var(--b500)}.qa dd{margin:3px 0 0;font-size:16px;line-height:1.4;color:var(--b900)}.qa dd b{font-weight:600}
+@media (min-width:900px){.qa{max-width:940px;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 0}.qa div{padding:16px 26px}.qa div+div{border-top:0;border-left:1px solid #cfd9c9}}
 </style>
 </head>
 <body>
@@ -1355,6 +1369,7 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 
 <a class="urg" href="#enroll" aria-label="Next batch starts 31 December 2026. Walk into 2027 as an editor. See the price."><div aria-hidden="true"><span>Starts 31 Dec: <b>walk into 2027 as an editor</b></span><i>✦</i><span>Next batch starts <b>31 Dec 2026</b></span><i>✦</i><span>Class begins in <b class="cdt" data-cd>— — — —</b></span><i>✦</i><span>Five editors from Batch 01 are <b>already placed</b></span><i>✦</i><span>Starts 31 Dec: <b>walk into 2027 as an editor</b></span><i>✦</i><span>Next batch starts <b>31 Dec 2026</b></span><i>✦</i><span>Class begins in <b class="cdt" data-cd>— — — —</b></span><i>✦</i><span>Five editors from Batch 01 are <b>already placed</b></span><i>✦</i><span>Starts 31 Dec: <b>walk into 2027 as an editor</b></span><i>✦</i><span>Next batch starts <b>31 Dec 2026</b></span><i>✦</i><span>Class begins in <b class="cdt" data-cd>— — — —</b></span><i>✦</i><span>Five editors from Batch 01 are <b>already placed</b></span><i>✦</i><span>Starts 31 Dec: <b>walk into 2027 as an editor</b></span><i>✦</i><span>Next batch starts <b>31 Dec 2026</b></span><i>✦</i><span>Class begins in <b class="cdt" data-cd>— — — —</b></span><i>✦</i><span>Five editors from Batch 01 are <b>already placed</b></span><i>✦</i></div></a>
 
+<a class="tcall" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer" aria-label="Talk to Yash, free 15-minute call"><span>Talk to Yash</span></a>
 <div class="binder">
   
   <div class="pages">
@@ -1410,6 +1425,10 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
     
 
     <!-- ============ 02 : WHO IT'S FOR ============ -->
+    <section class="sheet" id="why" aria-labelledby="yh">
+      <div class="shead"><h2 id="yh">Tired of tutorials that <em>lead nowhere?</em></h2></div>
+      <ul class="tired"><li><p class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>Random tutorials, no clear path.</span></p><p class="tg"><b>In Tara:</b> Six stops in order, with two live classes a week.</p></li><li><p class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>No portfolio to show clients.</span></p><p class="tg"><b>In Tara:</b> Real edits with personal feedback, ready to show.</p></li><li><p class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>No idea how to earn from it.</span></p><p class="tg"><b>In Tara:</b> Freelancing lessons and placement support.</p></li></ul>
+    </section>
     <section class="sheet tint" id="for" aria-labelledby="wh">
       <div class="meta"><div>Project Tara / Who it’s for</div><div>02</div></div>
       <div class="shead"><h2 id="wh">Who this is <em>for.</em></h2><p class="lede">Three kinds of people get the most out of Tara. Be honest about which one you are.</p></div>
@@ -1500,10 +1519,11 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
       <div class="pks tiers">
         <article class="pk md open"><i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
           <button class="pk-head" type="button" aria-expanded="true" aria-controls="pkb1"><span class="pk-name">Pro<i aria-hidden="true">✦✦</i></span><span class="pk-price" aria-label="Was ₹14,999, now ₹7,999" data-full-label="₹14,999" data-full-html="&lt;span class=&quot;now&quot; aria-hidden=&quot;true&quot;&gt;&lt;small&gt;₹&lt;/small&gt;14,999&lt;/span&gt;"><s class="was" aria-hidden="true">₹14,999</s><span class="now" aria-hidden="true"><small>₹</small>7,999</span></span><span class="pk-deal"><span class="pk-emi">or <b data-full="₹7,500/month">₹4,000/month</b> for 2 months</span><span class="pk-end" data-founding>Early bird price extended till 24 Dec</span></span><span class="pk-for">The live program: two classes a week, dedicated mentors and help getting placed.</span><span class="pk-more">What’s included</span></button>
-          <div class="pk-wrap"><div class="pk-body" id="pkb1"><ul><li>Design, Premiere Pro &amp; After Effects</li><li>Two live classes a week</li><li>Dedicated mentors</li><li>Placement support<span class="sub">Portfolio review, mock client briefs, interview prep and intros to studios. It’s support, not a job guarantee.</span></li><li>Content creation</li><li>AI tools that cut your editing time in half</li><li>Free Premiere Pro and After Effects subscriptions</li><li>Community</li><li>Assets worth ₹5,000</li></ul></div></div>
+          <div class="pk-wrap"><div class="pk-body" id="pkb1"><ul><li>Design, Premiere Pro &amp; After Effects</li><li>Two live classes a week</li><li>Dedicated mentors</li><li>Personal feedback on your edits</li><li>Placement support<span class="sub">Portfolio review, mock client briefs, interview prep and intros to studios. It’s support, not a job guarantee.</span></li><li>Content creation</li><li>AI tools that cut your editing time in half</li><li>Free Premiere Pro and After Effects subscriptions</li><li>Community</li><li>Assets worth ₹5,000</li></ul></div></div>
           <a class="btn" data-plan="pro" href="https://rzp.io/rzp/pro-projecttara" target="_blank" rel="noopener">Join Now <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="pask" href="https://wa.me/917842946957?text=Hi%2C%20I%20have%20a%20question%20about%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>Ask us on WhatsApp</a><p class="pemi"><a href="https://wa.me/917842946957?text=Hi%2C%20I%27d%20like%20to%20request%20EMI%20for%20the%20Project%20Tara%20Pro%20plan." target="_blank" rel="noopener noreferrer">Request for EMI on WhatsApp</a></p><p class="pnote">Full refund if we cancel the batch · <a href="#faq">Refund terms</a></p>
         </article>
       </div>
+      <dl class="qa"><div><dt>Do I get a certificate?</dt><dd><b>Yes,</b> when you complete the program.</dd></div><div><dt>Online or offline?</dt><dd><b>Fully online.</b> Live on Mon &amp; Thu, 7:30 to 9 PM. Every class is recorded.</dd></div><div><dt>What laptop do I need?</dt><dd><b>Intel i5, Ryzen 5 or Apple M1,</b> with 8 GB RAM or more.</dd></div></dl>
       <div class="cbk" id="callback"><div class="cbk-t"><h3>Want us to <em>call you?</em></h3><p>Leave your number. We’ll call or WhatsApp you, answer your questions and tell you honestly if it fits.</p></div>
         <form novalidate><label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label><label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit number" required></label><input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Call me back</button><p class="cbk-e" role="alert"></p><p class="cbk-n">We use this only to talk to you about Project Tara. <a href="/privacy">Privacy policy</a></p></form>
         <div class="cbk-ok" tabindex="-1" hidden><b>Got it.</b><span>We’ll call or WhatsApp you soon.</span></div>
@@ -1618,7 +1638,6 @@ document.addEventListener('click',function(e){
   RM.addEventListener('change',()=>{if(RM.matches){stop();hangs.forEach(h=>h.el.style.transform='')}else start()});
 })();
 </script>
-<a class="btn stick scall" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Talk to Yash, free</a>
 <a class="btn stick sjoin" href="#enroll"><b data-full="₹14,999">₹7,999</b><i aria-hidden="true">·</i>Join Batch 02 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <script>
 (()=>{
@@ -1657,10 +1676,11 @@ document.addEventListener('click',function(e){
   document.querySelectorAll('.xp li').forEach(li=>io.observe(li));
 
   /* sticky apply */
-  /* before the price section it offers a call, after it the price */
-  const scall=document.querySelector('.scall'),sjoin=document.querySelector('.sjoin'),enr=document.getElementById('enroll'),seen=new Set();
-  const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
-    const past=enr.getBoundingClientRect().top<innerHeight*.5,on=seen.size===0;scall.classList.toggle('show',on&&!past);sjoin.classList.toggle('show',on&&past)});
+  /* price button, once the price section has been passed (the call button is in the top bar) */
+  const sjoin=document.querySelector('.sjoin'),enr=document.getElementById('enroll'),seen=new Set();
+  const upd=()=>sjoin.classList.toggle('show',seen.size===0&&enr.getBoundingClientRect().top<innerHeight*.5);
+  const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd()});
+  let sq=0;addEventListener('scroll',()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;upd()})},{passive:true});
   document.querySelectorAll('#top .btns,#enroll,#apply .cta,#resources,footer').forEach(el=>so.observe(el));
 
   /* call-back form */
@@ -1759,7 +1779,7 @@ window.track=(ev,p={},mev,std)=>{(window.TRACK.log=window.TRACK.log||[]).push([e
   if(window.gtag)gtag('event',ev,p);
   if(window.fbq&&mev)fbq(std?'track':'trackCustom',mev,p);};
 const PRICE=window.TARA_FULL?{pro:14999}:{pro:7999};
-const where=el=>{if(el.classList.contains('stick'))return 'sticky_bar';if(el.classList.contains('urg'))return 'top_ticker';if(el.id==='finalbtn')return 'final_cta';const s=el.closest('section,header,footer,[id]');return s&&s.id?s.id:(s?s.tagName.toLowerCase():'page')};
+const where=el=>{if(el.classList.contains('stick'))return 'sticky_bar';if(el.classList.contains('tcall'))return 'top_bar';if(el.classList.contains('urg'))return 'top_ticker';if(el.id==='finalbtn')return 'final_cta';const s=el.closest('section,header,footer,[id]');return s&&s.id?s.id:(s?s.tagName.toLowerCase():'page')};
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',loc=where(a);
   if(a.dataset.res)track('resource_open',{location:a.dataset.res},'ResourceOpen');
   else if(a.dataset.plan){const pl=a.dataset.plan,v=PRICE[pl];track('begin_checkout',{plan:pl,value:v,currency:'INR',items:[{item_id:pl,item_name:'Project Tara '+pl,price:v}]},'InitiateCheckout',true);}

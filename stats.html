@@ -82,7 +82,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const pl=(k,one,many)=>k.toLocaleString('en-IN')+' '+(k===1?one:many),fmt=k=>(k||0).toLocaleString('en-IN');
 const dayName=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
 const SRC={direct:'Direct or unknown',instagram:'Instagram',youtube:'YouTube',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',linkedin:'LinkedIn',x:'X'};
-const SEC={for:"Who it's for",curriculum:'Curriculum',results:'Student results',mentors:'Instructors',experience:'Experience',enroll:'Prices',faq:'FAQ',apply:'Final call to join',resources:'Free resources'};
+const SEC={why:'Tired of tutorials',for:"Who it's for",curriculum:'Curriculum',results:'Student results',mentors:'Instructors',experience:'Experience',enroll:'Prices',faq:'FAQ',apply:'Final call to join',resources:'Free resources'};
 const ACT={join_now_click:'Tapped Join Now',begin_checkout:'Clicked pay',book_call_click:'Tapped Book a call',callback_request:'Asked for a call back',whatsapp_click:'Tapped WhatsApp',video_play_tap:'Played the video',syllabus_open:'Opened the syllabus',resource_open:'Opened free files'};
 const plan=s=>s==='pro'?'Pro':s==='master'?'Master':s;
 function bars(box,rows,max,empty){box.replaceChildren();if(!rows.some(r=>r[1])){box.append(el('p','note',empty||'Nothing yet'));return}

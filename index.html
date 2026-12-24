@@ -1394,6 +1394,7 @@ footer .fpol a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 .pop-n{min-height:46px;margin-top:4px;padding:0 16px;border:0;background:none;color:var(--b800);font-family:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media (max-height:520px){.pop{padding-top:22px}.pop h2 b{font-size:48px}}
 @media (prefers-reduced-motion:reduce){.pop[open],.pop[open]::backdrop{animation:none}}
+.pk.md{scroll-margin-top:58px}
 </style>
 </head>
 <body>
@@ -1907,8 +1908,9 @@ const show=r=>{const t=r?r.total:BASE;o('price').textContent=rs(r?r.price:BASE);
   o('note').textContent=wa?'We’ll send your '+rs(t)+' payment link on WhatsApp.':'You’ll pay on Razorpay, our secure payment page.'};
 const reset=()=>{turn++;btn.disabled=false;btn.textContent='Apply';show(null);say(HINT)};
 show(null);say(HINT);
+let ready=false; /* true after the pop-up: the code is filled in at Join Now */
 const start=from=>{if(d.open)return;d.showModal();document.documentElement.style.overflow='hidden';d.querySelector('.ord-x').blur();window.track&&track('order_open',{location:from})};
-open.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();start('price')});
+open.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();start('price');if(ready){ready=false;inp.value='NEWYEAR';btn.disabled=false;btn.click()}});
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';open.focus({preventScroll:true})});
 d.querySelector('.ord-x').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
@@ -1924,13 +1926,15 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;
   else say(r&&r.status===429?'Too many tries. Please wait a few minutes.':'We couldn’t check the code. Please try again.','no')});
 /* offer pop-up: once per visit, never after the offer ends */
 const n=document.getElementById('offer');let shown;try{shown=sessionStorage.getItem('tara_offer')}catch(_){}
-if(n&&!shown&&!window.TARA_FULL){let go=false;
+if(n&&!shown&&!window.TARA_FULL){
   setTimeout(()=>{if(d.open)return;try{sessionStorage.setItem('tara_offer','1')}catch(_){}
     n.showModal();document.documentElement.style.overflow='hidden';document.activeElement&&document.activeElement.blur()},1200);
-  n.addEventListener('close',()=>{if(!go)document.documentElement.style.overflow=''});
+  n.addEventListener('close',()=>{document.documentElement.style.overflow=''});
   n.addEventListener('click',e=>{if(e.target===n){const r=n.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)n.close()}});
   n.querySelectorAll('.pop-x,.pop-n').forEach(b=>b.addEventListener('click',()=>n.close()));
-  n.querySelector('.btn').addEventListener('click',()=>{go=true;n.close();start('popup');inp.value='NEWYEAR';btn.disabled=false;btn.click()})}
+  n.querySelector('.btn').addEventListener('click',()=>{ready=true;n.close();document.documentElement.style.overflow='';
+    document.querySelector('.poff').innerHTML='Your code <b>NEWYEAR</b> is ready. Tap Join Now for ₹1,500 off';
+    document.querySelector('.pk.md').scrollIntoView({behavior:'instant',block:'start'});window.track&&track('join_now_click',{location:'popup'},'JoinNowClick')})}
 })();
 </script>
 </body>

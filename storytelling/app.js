@@ -1,5 +1,5 @@
 // When the date is fixed, type it here, e.g. 'Sun, 17 January, 11 AM'. The whole page updates.
-const WHEN = '';
+const WHEN = 'Sunday, 27 December';
 
 const $ = s => document.querySelector(s);
 const form = $('#form'), names = ['name', 'phone', 'email', 'goal'];
